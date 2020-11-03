@@ -28,3 +28,7 @@ From the PCB design considerations:
   * We could maybe flip the op amps and current conversion resistors, so that the final signal from the op amp doesn't have to pass a via?
 * Voltage reference addressed above
 * Decoupling capacitors; the advice here seems to be more stringent than that of other documents. I'm planning to place a 0.1uF on each power pin pair, and have another 4.7uF under the processor, on the side away from the supply regulator. I'm using 0805 parts with hand soldering sized pads, which makes more capacitors rather space consuming. Putting additional caps on every single power pin pair would necessitate dropping the oversized pads, at least. Possibly the use of 0604, which I'd rather avoid.
+
+### [Oscillator design guide for STM8AF/AL/S, STM32 MCUs and MPUs](https://www.st.com/resource/en/application_note/cd00221665-oscillator-design-guide-for-stm8afals-stm32-mcus-and-mpus-stmicroelectronics.pdf)
+
+I pretty much hand-waved over the crystal and layout for it. I'm hoping the onboard 8MHz oscillator will suffice. If that's not the case, and a crystal has to be put on, hopefully I did the layout well enough that a crystal and caps can be selected that will work.
