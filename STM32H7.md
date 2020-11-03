@@ -5,3 +5,26 @@ https://www.st.com/en/microcontrollers-microprocessors/stm32h7-series.html
 The goal is to squeeze everything in to the slightly cheaper STM32H742, which is pin compatible with a few of the higher-end parts in the line, particularly the STM32H743. That part is available on a Nucleo board, making it convenient for early-stage firmware development.
 
 https://www.st.com/en/evaluation-tools/nucleo-h743zi.html
+
+# Noteworthy ST docs, and commentary
+
+### [Getting started with the STM32H7 Series MCU 16-bit ADC](https://www.st.com/resource/en/application_note/dm00628458-getting-started-with-the-stm32h7-series-mcu-16bit-adc-stmicroelectronics.pdf)
+
+First thing to know is that X-bit ADCs don't give you X magically wonderful bits. They give you X bits, and some of the bottom ones are basically made up. From page 4 of the PDF we can see an Effective Number of Bits of 12.8 for single ended input. The figure is also based on using one of the direct ADC input channels, of which there are only two, and we're not bothering with using either. On the other hand, it assumes almost the shortest possible sampling period (1.5 ADC cycles, at 25 MHz. 50 MHz would, I believe, be the max).
+
+There are 3 ADCs, and we'll put all three to use. 8 channels on one ADC, and 7 channels on each of the other two ADCs.
+
+Our big problem is going to be Vref settling time. Basically, Vref has to settle to "accurate enough" before we can usefully take a measurement. Inductance of the package pins and external traces and such limits how quickly Vref can settle. This is why the board design as of 2020-11-02 has a dedicated voltage reference which can supply 20mA, the idea is to ensure Vref can be supplied with charge fast enough to ensure ideal operation. Might not make a difference.
+
+Based on our use of a TQFP144 part, according to table 12 on page 14 of the PDF, our maximum ADC frequency when running all three ADCs is 7 MHz. Table 18 on page 17 says we can run the ADCs at a sample rate of 700ksps.  Slow ADC channels, which are most of ours, are limited to 1 Msps anyways, based on the data sheet.
+
+Since we have 22 channels, and a maximum sample rate across them of 700ksps, we can max out at 31818 samples per second on each channel. Running at 480MHz, that would leave us 15085 cycles to process each set of samples. I'm not a low level ARM wizard, but that seems like plenty, with the samples coming in via DMA, and outgoing messages being sent via DMA as well. Really I expect 10 to 20 ksps would suffice, leaving between 24k and 48k cycles per set of measurements. We have minimal RAM requirements (a bit of calibration table perhaps?), so all of the critical data can be kept in the Time Critical Memory.
+
+From the PCB design considerations:
+
+* We are separating the analog and digital power planes. They also have separate linear regulators supplying them off the common 5V switching regulator.
+* We haven't put caps on the ADC input pins. There are some space limitations. Instead each pin is fed by an op amp with extremely low input bias current, to ensure the input signals aren't disturbed, and that the ADC sampling caps are fed by a low impedance source.
+* Input traces are about as short as we can make them while still squeezing decoupling caps in.
+  * We could maybe flip the op amps and current conversion resistors, so that the final signal from the op amp doesn't have to pass a via?
+* Voltage reference addressed above
+* Decoupling capacitors; the advice here seems to be more stringent than that of other documents. I'm planning to place a 0.1uF on each power pin pair, and have another 4.7uF under the processor, on the side away from the supply regulator. I'm using 0805 parts with hand soldering sized pads, which makes more capacitors rather space consuming. Putting additional caps on every single power pin pair would necessitate dropping the oversized pads, at least. Possibly the use of 0604, which I'd rather avoid.
