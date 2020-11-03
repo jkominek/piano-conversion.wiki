@@ -12,6 +12,10 @@ https://www.st.com/en/evaluation-tools/nucleo-h743zi.html
 
 Gonna need this to make it very far.
 
+### [Getting started with STM32H74xI/G and STM32H75xI/G  hardware development](https://www.st.com/content/ccc/resource/technical/document/application_note/group0/e8/d8/d0/32/33/94/41/dd/DM00337873/files/DM00337873.pdf/jcr:content/translations/en.DM00337873.pdf)
+
+Referenced for the basic circuit requirements.
+
 ### [Getting started with the STM32H7 Series MCU 16-bit ADC](https://www.st.com/resource/en/application_note/dm00628458-getting-started-with-the-stm32h7-series-mcu-16bit-adc-stmicroelectronics.pdf)
 
 First thing to know is that X-bit ADCs don't give you X magically wonderful bits. They give you X bits, and some of the bottom ones are basically made up. From page 4 of the PDF we can see an Effective Number of Bits of 12.8 for single ended input. The figure is also based on using one of the direct ADC input channels, of which there are only two, and we're not bothering with using either. On the other hand, it assumes almost the shortest possible sampling period (1.5 ADC cycles, at 25 MHz. 50 MHz would, I believe, be the max).
