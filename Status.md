@@ -10,6 +10,7 @@ The list of what needs to be done looks like:
    the desired features can cooperate with enough CPU power to spare.
 1. ✓ Design the trivial sensor PCB.
 1. → Design an initial version of the LED power board.
+1. → Design a USB-to-RS485 board suitable for allowing a PC to act as ADC or main board. ("link adapter")
 1. Have a batch of all of those fabricated.
 1. Design main board.
 1. Receive boards, assemble an LED power board and a set of sensor boards.
