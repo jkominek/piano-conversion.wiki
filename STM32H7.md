@@ -40,3 +40,7 @@ From the PCB design considerations:
 ### [Oscillator design guide for STM8AF/AL/S, STM32 MCUs and MPUs](https://www.st.com/resource/en/application_note/cd00221665-oscillator-design-guide-for-stm8afals-stm32-mcus-and-mpus-stmicroelectronics.pdf)
 
 I pretty much hand-waved over the crystal and layout for it. I'm hoping the onboard 8MHz oscillator will suffice. If that's not the case, and a crystal has to be put on, hopefully I did the layout well enough that a crystal and caps can be selected that will work.
+
+### [USB hardware and PCB guidelines using STM32 MCUs](https://www.st.com/resource/en/application_note/dm00296349-usb-hardware-and-pcb-guidelines-using-stm32-mcus-stmicroelectronics.pdf)
+
+Important takeaways: The STM32H743 parts support crystal-less USB, and have the necessary pullup resistors on D+ built in. A voltage divider is necessary on the VBUS sensing pin.
