@@ -32,4 +32,4 @@ This will of course be overseen by a program dedicated to the task of calibratin
 1. ???
 1. Complete!
 
-Hopefully by collecting and being able to compare data from all keys simultaneously, the program can identify any outliers, and request those keys be pressed a second time. For bonus points, the calibration software should keep the raw data from all past calibrations, so that future ones can identify drift that may be occurring and/or have more data to average across.
+Hopefully by collecting and being able to compare data from all keys simultaneously, the program can identify any outliers, and request those keys be pressed a second time. The calibration software should keep the raw data from all past calibrations, so that future ones can identify drift that may be occurring and/or have more data to average across. The actual calibrations computed and applied to the instrument should also be preserved, to facilitate easy comparison not only of past states, but past versions of the software.
