@@ -19,6 +19,8 @@ We'll actually run the channels at 20kHz during operation, and the calibration p
 This will of course be overseen by a program dedicated to the task of calibrating an instrument, both telling the user what to do, and processing the received data (with appropriate user intervention, whatever that might end up being).
 
 1. User activates calibration.
+1. Main board instructs the user not to press any keys.
+  1. The LEDs in the CNY70s are blinked on and off, to collect true "dark" measurements for the phototransistors, and also "dark" measurements that correspond to the keys/hammers being maximally distant from the sensors. That may be the same as a dark reading, depending on mechanics, particularly for the hammers.
 1. For every single key:
   1. Host PC instructs the main board, and then the relevant channels of the two ADC boards (one for key and one for hammer), to go into data capture mode. At this point the devices will stream raw ADC readings back to the PC at 20kHz (or higher?).
   1. User is instructed to press the key softly, and then forcefully. Ideally they'd achieve ppp and fff. I think getting ppp will be more important than fff.
