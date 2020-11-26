@@ -14,6 +14,8 @@ We might be able to have the ADC boards transmit to the main boards at nearly 3M
 
 We'll actually run the channels at 20kHz during operation, and the calibration procedure should produce something simple which the ADC boards can use in real time to turn their raw ADC measurements into simple velocity measurements to be sent to the main board. There is no intention of streaming ADC data to the main board, let alone the PC, outside of a calibration procedure.
 
+The low-pass filtering and decimation referred to below will help to reduce the CPU load. Every time we get an DMA interrupt with a new sample, we can just apply the low pass filter code. Only every other (or every third, fourth, fifth, whatever) sample will we actually need to apply any fancier decision making procedures. Note we'll be running at 480MHz: 20kHz conversion, with 22 channels gives us a budget of 1090 clock cycles per raw sample. Some of that will be lost to interrupt handling overhead.
+
 # (Expected) Procedure
 
 This will of course be overseen by a program dedicated to the task of calibrating an instrument, both telling the user what to do, and processing the received data (with appropriate user intervention, whatever that might end up being).
