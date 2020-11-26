@@ -20,11 +20,11 @@ This will of course be overseen by a program dedicated to the task of calibratin
 
 1. User activates calibration.
 1. Main board instructs the user not to press any keys.
-  1. The LEDs in the CNY70s are blinked on and off, to collect true "dark" measurements for the phototransistors, and also "dark" measurements that correspond to the keys/hammers being maximally distant from the sensors. That may be the same as a dark reading, depending on mechanics, particularly for the hammers.
+    1. The LEDs in the CNY70s are blinked on and off, to collect true "dark" measurements for the phototransistors, and also "dark" measurements that correspond to the keys/hammers being maximally distant from the sensors. That may be the same as a dark reading, depending on mechanics, particularly for the hammers.
 1. For every single key:
-  1. Host PC instructs the main board, and then the relevant channels of the two ADC boards (one for key and one for hammer), to go into data capture mode. At this point the devices will stream raw ADC readings back to the PC at 20kHz (or higher?).
-  1. User is instructed to press the key softly, and then forcefully. Ideally they'd achieve ppp and fff. I think getting ppp will be more important than fff.
-  1. The strikes should be detected in the data (along with quite a bit of pre and post-strike "quiet" time), and extracted.
+    1. Host PC instructs the main board, and then the relevant channels of the two ADC boards (one for key and one for hammer), to go into data capture mode. At this point the devices will stream raw ADC readings back to the PC at 20kHz (or higher?).
+    1. User is instructed to press the key softly, and then forcefully. Ideally they'd achieve ppp and fff. I think getting ppp will be more important than fff.
+    1. The strikes should be detected in the data (along with quite a bit of pre and post-strike "quiet" time), and extracted.
 1. At this point we'll have 352 position/time curves.
 1. Apply low-pass filtering to them, and reduce them to 10kHz (8kHz? 6? 5? what will actually be necessary / sufficient?). Identify "start" and "stop" ADC values such that the time between them will correspond to the velocity of the note on / note off.
 1. Program the main board with all of the computed values, and instruct it to pass them back to the ADC boards for use.
