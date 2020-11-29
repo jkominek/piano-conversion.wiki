@@ -19,3 +19,6 @@
 
 * Ground pins of "To ADC" port are isolated from the ground plane.
   * Workaround is an air wire.
+  * Fixed in commit e903d9f
+
+★★★ With the air wire in place, Rev0 works. The RS485 link has been tested to 3Mbps on a (very short) ethernet cable. The GPIO, pull up/down array, and MOSFET for detecting power over the link haven't been checked, but they're not critical.
