@@ -11,6 +11,7 @@
 ## Rev0
 
 * Meant to put on some sort of control lines which could turn off the LEDs, for automatic calibration purposes. Maybe an I2C IO expander? With Qwiic header?
+* Meant to switch the MOSFET footprint to TO-220, to use more common FETs.
 
 # Link Adapter
 
