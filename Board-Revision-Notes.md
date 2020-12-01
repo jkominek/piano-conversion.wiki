@@ -5,6 +5,9 @@
 * Misunderstood JTAG header and omitted the VTRef.
   * Workaround is an air wire.
   * Connected +3.3V to JTAG pins 1 & 2 in commit 27f18846
+* Omitted thermal relief on a lot of SMT pads, making them a PITA to solder.
+
+* ? Relative connections of USB connector, FB1, and the USB ESD protection chip is probably a bad plan.
 
 # LED Power Board
 
