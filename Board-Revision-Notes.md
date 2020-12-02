@@ -36,3 +36,4 @@
 ★★★ With the air wire in place, Rev0 works. The RS485 link has been tested to 3Mbps on a (very short) ethernet cable. The GPIO, pull up/down array, and MOSFET for detecting power over the link haven't been checked, but they're not critical. Absent further necessary/very useful changes to the design, I don't expect to designate and/or fabricate a Rev1.
 
 * Nice to have? P-Channel FET controlling the outgoing power on the To ADC port, tied to one of the GPIO lines, which is reprogrammed for PWREN? Not entirely sure about the PWREN behavior on the FT230. Basically want to ensure we don't send power to the ADC board until the USB upstream has agreed to give us 500mA.
+  * Next step with that would be to add high-side current measurement, in such a fashion that the attached PC could get the information. (Maybe also just as a voltage which can be picked up on an oscilloscope.)
