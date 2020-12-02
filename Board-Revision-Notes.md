@@ -23,6 +23,8 @@
 * ? Inductors on the incoming power, to help with current in-rush?
 * ? Add a 1Mohm resistor across +48V/GND and +15V/GND to drain the relevant caps?
 
+★ Rev0 is partially brought up. Power regulation appears fine, and the microcontroller is taking power and responsive via JTAG.
+
 # Link Adapter
 
 ## Rev0
