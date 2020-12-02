@@ -17,10 +17,10 @@ The list of what needs to be done looks like:
 1. ✓ Bring up link adapter board
 1. → Bring up LED power board
 1. → Progressively bring up the ADC board. (See [[Board Revision Notes]])
-    1. → power stages
+    1. ✓ power stages
     1. sensing & analog amplification
-    1. RS485 transceiver
-    1. microcontroller
+    1. → RS485 transceiver
+    1. → microcontroller
 1. Anything in there could require a board respin if the problem is bad
    enough to prevent the first boards from being hacked into a working state.
 1. Write & test initial firmware for the main board
