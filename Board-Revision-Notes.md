@@ -12,6 +12,8 @@
 * Relative connections of USB connector, FB1, and the USB ESD protection chip is probably a bad plan.
   * ESD protection moved inbetween USB connector and FB1 in 8e7716eb.
 
+★ Rev0 is partially brought up. Power regulation is fine, and the microcontroller is programmable, and can drive the LEDs.
+
 # LED Power Board
 
 ## Rev0
@@ -19,13 +21,11 @@
 * Meant to put on some sort of control lines which could turn off the LEDs, for automatic calibration purposes. Maybe an I2C IO expander? With Qwiic header?
 * Meant to switch the MOSFET footprint to TO-220, to use more common FETs.
 * Forgot to round the corners of the board slightly, like the other two boards.
-
+* J9 footprint is much smaller than the EB147A-02-D screw terminals I bought. C10 should be moved further away.
 * Needs some general polarity protection.
 
 * ? Inductors on the incoming power, to help with current in-rush?
 * ? Add a 1Mohm resistor across +48V/GND and +15V/GND to drain the relevant caps?
-
-★ Rev0 is partially brought up. Power regulation is fine, and the microcontroller is programmable, and can drive the LEDs.
 
 # Link Adapter
 
