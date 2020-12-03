@@ -6,8 +6,9 @@ key:
 The list of what needs to be done looks like:
 
 1. ✓ Finish rough draft of the ADC board design.
-1. → Write firmware against the STM32H743 Nucleo board to confirm that
+1. ✗ Write firmware against the STM32H743 Nucleo board to confirm that
    the desired features can cooperate with enough CPU power to spare.
+    * Didn't get to this before the real board seems to be working. No sensing writing against the Nucleo board now.
 1. ✓ Design the trivial sensor PCB.
 1. ✓ Design an initial version of the LED power board.
 1. ✓ Design a USB-to-RS485 board suitable for allowing a PC to act as ADC or main board. ("link adapter")
@@ -23,6 +24,7 @@ The list of what needs to be done looks like:
     1. → microcontroller
 1. Anything in there could require a board respin if the problem is bad
    enough to prevent the first boards from being hacked into a working state.
+1. → Write firmware for ADC board.
 1. Write & test initial firmware for the main board
 1. Order main boards
 1. Finish any ADC board work.
