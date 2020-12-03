@@ -22,6 +22,7 @@
 * Meant to switch the MOSFET footprint to TO-220, to use more common FETs.
 * Forgot to round the corners of the board slightly, like the other two boards.
 * J9 footprint is much smaller than the EB147A-02-D screw terminals I bought. C10 should be moved further away.
+* Diodes D1-D8 are too close to J1-8 when screw terminals are used. A little bit of scooting towards C1-8 is appropriate.
 * Needs some general polarity protection.
 
 * ? Inductors on the incoming power, to help with current in-rush?
