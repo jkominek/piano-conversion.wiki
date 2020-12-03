@@ -23,7 +23,7 @@
 * ? Inductors on the incoming power, to help with current in-rush?
 * ? Add a 1Mohm resistor across +48V/GND and +15V/GND to drain the relevant caps?
 
-★ Rev0 is partially brought up. Power regulation appears fine, and the microcontroller is taking power and responsive via JTAG.
+★ Rev0 is partially brought up. Power regulation is fine, and the microcontroller is programmable, and can drive the LEDs.
 
 # Link Adapter
 
