@@ -6,9 +6,11 @@
   * Workaround is an air wire.
   * Connected +3.3V to JTAG pins 1 & 2 in commit 27f18846
 * Omitted thermal relief on a lot of SMT pads, making them a PITA to solder.
+  * Most (all?) fixed in 8e7716eb
 * Should include a power indicator LED.
-
-* ? Relative connections of USB connector, FB1, and the USB ESD protection chip is probably a bad plan.
+  * Added in 8e7716eb
+* Relative connections of USB connector, FB1, and the USB ESD protection chip is probably a bad plan.
+  * ESD protection moved inbetween USB connector and FB1 in 8e7716eb.
 
 # LED Power Board
 
