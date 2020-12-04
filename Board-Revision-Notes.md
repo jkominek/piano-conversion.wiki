@@ -18,6 +18,8 @@
 
 ## Rev0
 
+* ✗✗✗ I used a SOIC-8 footprint for the opamps, but the intended part (MCP6V51) is MSOP-8. Boards must be respun.
+
 * Meant to put on some sort of control lines which could turn off the LEDs, for automatic calibration purposes. Maybe an I2C IO expander? With Qwiic header?
 * Meant to switch the MOSFET footprint to TO-220, to use more common FETs.
 * Forgot to round the corners of the board slightly, like the other two boards.
