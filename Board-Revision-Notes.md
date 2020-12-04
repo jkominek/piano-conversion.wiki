@@ -20,15 +20,21 @@
 
 ✗✗✗ I used a SOIC-8 footprint for the opamps, but the intended part (MCP6V51) is MSOP-8. Boards must be respun.
 
-* Meant to put on some sort of control lines which could turn off the LEDs, for automatic calibration purposes. Maybe an I2C IO expander? With Qwiic header?
 * Meant to switch the MOSFET footprint to TO-220, to use more common FETs.
-* Forgot to round the corners of the board slightly, like the other two boards.
+  * Fixed in 5f9b64f4
 * J9 footprint is much smaller than the EB147A-02-D screw terminals I bought. C10 should be moved further away.
+  * Moved in 5f9b64f4
 * Diodes D1-D8 are too close to J1-8 when screw terminals are used. A little bit of scooting towards C1-8 is appropriate.
+  * Moved in 5f9b64f4
+* Add a 1Mohm resistor across +48V/GND.
+  * Added in 5f9b64f4
+* Op amp footprint is MSOP-8 not SOIC-8.
+  * Fixed in 5f9b64f4
+* Meant to put on some sort of control lines which could turn off the LEDs, for automatic calibration purposes. Maybe an I2C IO expander? With Qwiic header?
+* Forgot to round the corners of the board slightly, like the other two boards.
 * Needs some general polarity protection.
 
 * ? Inductors on the incoming power, to help with current in-rush?
-* ? Add a 1Mohm resistor across +48V/GND and +15V/GND to drain the relevant caps?
 
 # Link Adapter
 
