@@ -11,6 +11,7 @@
   * Added in 8e7716eb
 * Relative connections of USB connector, FB1, and the USB ESD protection chip is probably a bad plan.
   * ESD protection moved inbetween USB connector and FB1 in 8e7716eb.
+* ? Consider moving the quad op amps down to the TSSOP package. It isn't much harder to hand solder, and would pack in better.
 
 ★ Rev0 is partially brought up. Power regulation is fine, and the microcontroller is programmable, and can drive the LEDs.
 
