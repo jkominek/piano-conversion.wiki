@@ -31,11 +31,14 @@
   * Added in 5f9b64f4
 * Op amp footprint is MSOP-8 not SOIC-8.
   * Fixed in 5f9b64f4
-* Meant to put on some sort of control lines which could turn off the LEDs, for automatic calibration purposes. Maybe an I2C IO expander? With Qwiic header?
+* Meant to put on some sort of control lines which could turn off the LEDs, for automatic calibration purposes.
+  * df3742ef added an I2C I/O expander for controlling the voltage reference, and monitoring the status of the LED strings.
 * Forgot to round the corners of the board slightly, like the other two boards.
+  * Fixed in df3742ef
 * Needs some general polarity protection.
+  * Diodes added in df3742ef
 
-* ? Inductors on the incoming power, to help with current in-rush?
+* ? Inductors on the +48V incoming power, to help with current in-rush?
 
 # Link Adapter
 
