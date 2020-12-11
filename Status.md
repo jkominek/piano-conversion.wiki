@@ -35,7 +35,7 @@ The list of what needs to be done looks like:
    (test equipment for sensor boards, pedal sensor boards, damper motor
    control).
     * ✓ TTL to MIDI DIN board
-    * Pedal ADC board
+    * ✓ Pedal ADC board
 1. Receive main boards, perform bring up
     1. Power
     1. SPI UART
