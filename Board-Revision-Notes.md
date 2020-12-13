@@ -19,6 +19,10 @@
 
 ## Rev0
 
+✗✗✗ SHOULD NOT BE USED
+
+✗✗✗ L78L05 has the wrong pinout in the schematic, installation as depicted causes current to flow "backwards" through the regulator, applying ~13V to the MCP1501 voltage reference, causing immediate catastrophic failure of the part.
+
 ✗✗✗ I used a SOIC-8 footprint for the opamps, but the intended part (MCP6V51) is MSOP-8. Boards must be respun.
 
 * Meant to switch the MOSFET footprint to TO-220, to use more common FETs.
