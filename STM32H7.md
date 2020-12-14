@@ -44,3 +44,7 @@ I pretty much hand-waved over the crystal and layout for it. I'm hoping the onbo
 ### [USB hardware and PCB guidelines using STM32 MCUs](https://www.st.com/resource/en/application_note/dm00296349-usb-hardware-and-pcb-guidelines-using-stm32-mcus-stmicroelectronics.pdf)
 
 Important takeaways: The STM32H743 parts support crystal-less USB, and have the necessary pullup resistors on D+ built in. A voltage divider is necessary on the VBUS sensing pin. It references [this article](https://community.st.com/s/article/FAQ-Management-of-VBUS-sensing-for-USB-device-design) in the VBUS sensing docs, which don't appear to mesh well with the app note as regards current consumption.
+
+### [USART protocol used in the STM32 bootloader](https://www.st.com/content/ccc/resource/technical/document/application_note/51/5f/03/1e/bd/9b/45/be/CD00264342.pdf/files/CD00264342.pdf/jcr:content/translations/en.CD00264342.pdf)
+
+Covers the serial bootloader protocol. It should be possible to program/reprogram/upgrade boards already installed and enclosed in a piano, by first programming the main board via USB (using STProg), and then using the main board to reprogram all of the ADC boards over their RS485/UART links. It might even be worth leaving production ADC boards permanently in bootloader mode, and letting the main boards confirm their firmware version, and then command them to boot.
