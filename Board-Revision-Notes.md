@@ -11,9 +11,9 @@
   * Added in 8e7716eb
 * Relative connections of USB connector, FB1, and the USB ESD protection chip is probably a bad plan.
   * ESD protection moved inbetween USB connector and FB1 in 8e7716eb.
-* ? Consider moving the quad op amps down to the TSSOP package. It isn't much harder to hand solder, and would pack in better.
+* Footprint for the quad op amps was changed from SOIC to TSSOP in 157656b.
 
-★ Rev0 is partially brought up. Power regulation is fine, and the microcontroller is programmable, and can drive the LEDs.
+★ Rev0 is partially brought up. Power regulation is fine, and the microcontroller is programmable, and can drive the LEDs. Analog design seems OK. Still need to actually test the USART/RS485 arrangement, but confidence is high.
 
 # LED Power Board
 
