@@ -13,6 +13,7 @@
   * ESD protection moved inbetween USB connector and FB1 in 8e7716eb.
 * Footprint for the quad op amps was changed from SOIC to TSSOP in 157656b.
 * The Z/Y pins between the RS485 transceiver and the RJ45 jack were swapped.
+  * Corrected in 0fce4a6
 
 ★ Rev0 is partially brought up. Power regulation is fine, and the microcontroller is programmable, and can drive the LEDs. Analog design seems OK. Still need to actually test the USART/RS485 arrangement, but confidence is high.
 
