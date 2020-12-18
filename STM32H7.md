@@ -6,6 +6,14 @@ The goal is to squeeze everything in to the slightly cheaper STM32H742, which is
 
 https://www.st.com/en/evaluation-tools/nucleo-h743zi.html
 
+# Subtleties
+
+## UART
+
+While confirming that the ADC board UART could communicate over the RS485 link to an FT230XS, I found that the baud rate clock must've been running ~8% slow. Slower than the FT230XS could pick up on. I checked the registers (via the debugger) against the reference manual for the baud rate I expected, and found no discrepancy.
+
+I switched from using the CSI oscillator (+/-1% accurate) to the HSI (+/-0.5% accurate), and also adjusted the PLL settings so that the multipliers and divisors were smaller. I'm not positive I understand the PLL specifications in the data sheet, but I'm guessing wildly that they might cause another +/-1% error. Possibly exacerbated by the huge multipliers I had configured. That seems to have fixed the problem, and now the FT230XS can interpret the output of the STM32H743's UART at the full 3Mbit/s.
+
 # Noteworthy ST docs, and commentary
 
 ### [Reference Manual](https://www.st.com/resource/en/reference_manual/dm00314099-stm32h742-stm32h743753-and-stm32h750-value-line-advanced-armbased-32bit-mcus-stmicroelectronics.pdf)
