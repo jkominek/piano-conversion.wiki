@@ -15,7 +15,7 @@ The list of what needs to be done looks like:
 1. ✓ Design an initial version of the LED power board.
 1. ✓ Design a USB-to-RS485 board suitable for allowing a PC to act as ADC or main board. ("link adapter")
 1. ✓ Have a batch of all of those fabricated.
-1. Design main board.
+1. ✓ Design main board.
 1. ✓ Receive boards
 1. ✓ Bring up link adapter board
 1. ✓ Bring up LED power board
@@ -31,8 +31,8 @@ The list of what needs to be done looks like:
 1. → Write firmware for ADC board.
 1. Write & test initial firmware for the main board
 1. ✓ Order main boards
-1. Finish any ADC board work.
-1. → Revise LED power boards for more features.
+1. ✓ Finish any ADC board work.
+1. ✓ Revise LED power boards for more features.
 1. Design any other smaller boards necessary for a finished product
    (test equipment for sensor boards, pedal sensor boards, damper motor
    control).
