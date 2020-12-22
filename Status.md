@@ -3,6 +3,8 @@ key:
 * → currently in progress
 * ✓ finished
 
+I'm starting to subsume this into actual Github issues, as they're more reference-able and can have more detailed comments added more easily. See https://github.com/jkominek/piano-conversion/issues
+
 The list of what needs to be done looks like:
 
 1. ✓ Finish rough draft of the ADC board design.
@@ -16,19 +18,19 @@ The list of what needs to be done looks like:
 1. Design main board.
 1. ✓ Receive boards
 1. ✓ Bring up link adapter board
-1. → Bring up LED power board
-    * This board certainly has the most design issues so far.
+1. ✓ Bring up LED power board
+    * See revision notes.
 1. → Progressively bring up the ADC board. (See [[Board Revision Notes]])
     1. ✓ power stages
-    1. sensing & analog amplification
+    1. ✓ sensing & analog amplification
         * ordered wrong footprint of op amps
-    1. → RS485 transceiver
+    1. ✓ RS485 transceiver
     1. ✓ microcontroller
 1. Anything in there could require a board respin if the problem is bad
    enough to prevent the first boards from being hacked into a working state.
 1. → Write firmware for ADC board.
 1. Write & test initial firmware for the main board
-1. Order main boards
+1. ✓ Order main boards
 1. Finish any ADC board work.
 1. → Revise LED power boards for more features.
 1. Design any other smaller boards necessary for a finished product
