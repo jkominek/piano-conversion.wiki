@@ -8,6 +8,20 @@ https://www.st.com/en/evaluation-tools/nucleo-h743zi.html
 
 # Subtleties
 
+## Bootloader
+
+The errata for the STM32H74xx/75xx bootloader is a bit distressing. Turns out the USART bootloader can work on USART1 with the alternate pins, but you've got to sent the "wakeup" byte twice.
+
+     To connect to the bootloader USART1 using PB14/PB15 pins, user must send two synchronization bytes.
+
+More subtly:
+
+     Jump issue on some application. Application stack pointer must be lower than (RAM end @ - 16 bytes) to guarantee it is working.
+
+As near as I can tell, by "some application" they mean "all applications" and "to guarantee it is working" should be "to work". So how do you manage that? There's an example here: https://community.st.com/s/question/0D70X000007QVZm/detail?s1oid=00Db0000000YtG6&s1nid=0DB0X000000DYbd&emkind=chatterCommentNotification&emvtk=Ty7owy80XYoqSl21hfn_fwSGko8mOjSJIJsrxBnneoc%3D&s1uid=0050X000009yaBl&emtm=1579772880090&fromEmail=1&s1ext=0
+
+And, as a note for myself, the relevant linker script is in STM32H743ZGTX_FLASH.ld at the root of the STM32CubeIDE project. The _estack value is set right at the top. Slapping the - 16 at the end of it makes everything work nicely.
+
 ## UART
 
 While confirming that the ADC board UART could communicate over the RS485 link to an FT230XS, I found that the baud rate clock must've been running ~8% slow. Slower than the FT230XS could pick up on. I checked the registers (via the debugger) against the reference manual for the baud rate I expected, and found no discrepancy.
