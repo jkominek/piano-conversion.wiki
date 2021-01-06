@@ -22,6 +22,8 @@ These would actually go into a finished product
 
 ### Sensor board
 
+* Rev 0 ★
+
 ### LED power board
 
 * Rev 2 [Design](https://github.com/jkominek/piano-conversion/issues/27)
