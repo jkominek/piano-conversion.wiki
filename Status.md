@@ -1,49 +1,53 @@
-key:
+Replacing this with lots of links. See [Board Revision Notes](https://github.com/jkominek/piano-conversion/wiki/Board-Revision-Notes) for details on the few board revisions that predate the issues. (Maybe I'll transfer them into github issues, so this can all be consistent)
 
-* → currently in progress
-* ✓ finished
+* ★ means the board is at least roughly usable
+* ✗ indicates the board is unusable and should NOT be fabricated
 
-I'm starting to subsume this into actual Github issues, as they're more reference-able and can have more detailed comments added more easily. See https://github.com/jkominek/piano-conversion/issues
+Presence of a rev design issue doesn't mean the previous rev is bad, there just needs to be a place to keep everything that needs to be done to the next rev so it isn't lost.
 
-The list of what needs to be done looks like:
+# End product boards
 
-1. ✓ Finish rough draft of the ADC board design.
-1. ✗ Write firmware against the STM32H743 Nucleo board to confirm that
-   the desired features can cooperate with enough CPU power to spare.
-    * Didn't get to this before the real board seems to be working. No sense writing against the Nucleo board now.
-1. ✓ Design the trivial sensor PCB.
-1. ✓ Design an initial version of the LED power board.
-1. ✓ Design a USB-to-RS485 board suitable for allowing a PC to act as ADC or main board. ("link adapter")
-1. ✓ Have a batch of all of those fabricated.
-1. ✓ Design main board.
-1. ✓ Receive boards
-1. ✓ Bring up link adapter board
-1. ✓ Bring up LED power board
-    * See revision notes.
-1. → Progressively bring up the ADC board. (See [[Board Revision Notes]])
-    1. ✓ power stages
-    1. ✓ sensing & analog amplification
-        * ordered wrong footprint of op amps
-    1. ✓ RS485 transceiver
-    1. ✓ microcontroller
-1. Anything in there could require a board respin if the problem is bad
-   enough to prevent the first boards from being hacked into a working state.
-1. → Write firmware for ADC board.
-1. Write & test initial firmware for the main board
-1. ✓ Order main boards
-1. ✓ Finish any ADC board work.
-1. ✓ Revise LED power boards for more features.
-1. Design any other smaller boards necessary for a finished product
-   (test equipment for sensor boards, pedal sensor boards, damper motor
-   control).
-    * ✓ TTL to MIDI DIN board
-    * ✓ Pedal ADC board
-1. Receive main boards, perform bring up
-    1. Power
-    1. SPI UART
-    1. I2C
-    1. RS485 transceivers
-    1. USB
-    1. Ethernet?
-    1. Control of minor peripherals?
-1. Integrate main board and ADC boards
+These would actually go into a finished product
+
+### Main board
+
+* Rev 1 [Design](https://github.com/jkominek/piano-conversion/issues/23)
+* Rev 0 [Design](https://github.com/jkominek/piano-conversion/issues/9) [Bringup](https://github.com/jkominek/piano-conversion/issues/18)
+
+### ADC Board
+
+* Rev 2 [Design](https://github.com/jkominek/piano-conversion/issues/22)
+* Rev 1 [Design](https://github.com/jkominek/piano-conversion/issues/8) [Bringup](https://github.com/jkominek/piano-conversion/issues/15)
+* Rev 0 ★ [Bringup](https://github.com/jkominek/piano-conversion/issues/7)
+
+### Sensor board
+
+### LED power board
+
+* Rev 2 [Design](https://github.com/jkominek/piano-conversion/issues/27)
+* Rev 1 ★ [Design](https://github.com/jkominek/piano-conversion/issues/10) [Bringup](https://github.com/jkominek/piano-conversion/issues/14)
+* Rev 0 ✗
+
+### MIDI board
+
+* Rev 1 [Design](https://github.com/jkominek/piano-conversion/issues/24)
+* Rev 0 ★ [Design](https://github.com/jkominek/piano-conversion/issues/12) [Bringup](https://github.com/jkominek/piano-conversion/issues/20)
+
+### Pedal board
+
+* Rev 1 [Design](https://github.com/jkominek/piano-conversion/issues/26)
+* Rev 0 [Design](https://github.com/jkominek/piano-conversion/issues/13) [Bringup](https://github.com/jkominek/piano-conversion/issues/19)
+
+# Development/test-only boards
+
+These are only used for development of the above boards, or for testing their correct operation, and don't actually go into a finished product
+
+### Link Adapter
+
+* Rev 1 [Design](https://github.com/jkominek/piano-conversion/issues/11)
+* Rev 0 ★
+
+### Sensor Test
+
+* Rev 1 [Design](https://github.com/jkominek/piano-conversion/issues/28)
+* Rev 0 ★
