@@ -57,3 +57,7 @@ These are only used for development of the above boards, or for testing their co
 
 * Rev 1 [Design](https://github.com/jkominek/piano-conversion/issues/28)
 * Rev 0 ★
+
+### LED test bar
+
+* Rev 0 ★
