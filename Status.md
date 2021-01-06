@@ -38,6 +38,10 @@ These would actually go into a finished product
 * Rev 1 [Design](https://github.com/jkominek/piano-conversion/issues/26)
 * Rev 0 [Design](https://github.com/jkominek/piano-conversion/issues/13), [Bringup](https://github.com/jkominek/piano-conversion/issues/19)
 
+### Networking board
+
+* Rev 0 [Design](https://github.com/jkominek/piano-conversion/issues/29)
+
 # Development/test-only boards
 
 These are only used for development of the above boards, or for testing their correct operation, and don't actually go into a finished product
