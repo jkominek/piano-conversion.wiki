@@ -52,9 +52,12 @@ You need sources of +5V, +15V and +48V, all DC. Some slight adjustability in eac
 
 All of my mounting holes are designed for M3 screws. The holes all have exposed metal pads tied to ground. I suggest using metallic screws and standoffs, so that the ground planes are connected. I think that will help reduce EMI.
 
-The ADC, main and LED boards have their 4 mounting holes in a 76.2mm (3 in) square.
+The ADC, main and LED boards have their 4 mounting holes in a 76.2mm (3 in) square. They're intended to be stackable, but you'd probably better off distributing the ADC boards along the length of the piano, so that the ADC to sensor cables are as short as possible.
 
-The pedal and MIDI boards have their mounting holes spaced by 40mm.
+The pedal and MIDI boards have their mounting holes spaced by 40mm. They're intended to be mounted up against some external panel. Somehow. I haven't thought very hard about that.
+
+* An example bit of DIN rail. You don't need much, aluminum is fine.
+  * https://www.amazon.com/dp/B088FC2KB8/
 
 # Notes by board
 
