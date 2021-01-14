@@ -45,6 +45,8 @@ You need sources of +5V, +15V and +48V, all DC. Some slight adjustability in eac
   * https://www.pololu.com/product/1929 crimper
   * https://www.pololu.com/product/1930 female crimp pins
   * https://www.pololu.com/product/1901 2 pin housing
+* The USB header on the main board (and the ADC boards if you want it for some reason) is intended for use with something like this:
+  * https://www.amazon.com/gp/product/B07DNN94JD/
 
 ### Mechanical
 
