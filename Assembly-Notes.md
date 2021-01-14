@@ -58,6 +58,7 @@ You need sources of +5V, +15V and +48V, all DC. Some slight adjustability in eac
 
 * The pedal and MIDI boards have their mounting holes spaced by 40mm. They're intended to be mounted up against some external panel. Somehow. I haven't thought very hard about that.
   * I'm going to move to M3 mounting holes with their centers 10mm from the board edge. There will be an exclusion area suitable for an angle bracket 15mm wide, extending 15mm into the board.
+    * An example bracket is the HPTBS3 from Misumi.
   * That 40mm mounting hole spacing may change.
 
 * An example bit of DIN rail. You don't need much, aluminum is fine.
