@@ -39,8 +39,20 @@ You need sources of +5V, +15V and +48V, all DC. Some slight adjustability in eac
 
 * The main power supplies connect to the relevant boards via screw terminals on either end. I'd suggest ~20awg stranded wire for those connections.
 * The main board connects to the ADC boards with off-the-shelf ethernet cable. I'd suggest premade patch cables no longer than necessary, and chosen to ease cable management.
-* Each sensor board will have 1 two-wire connection to its corresponding ADC board. The LED portion of the sensor boards will be chained together in groups of 22. The cathode of one board should go to the anode of the next. Female-ended Dupont connector jumper wires are suggested. At the start and end of each string of 22,  you'll need to connect the first anode to the POSITIVE pin of an LED string connector on the LED power board. The NEGATIVE pin of that string will be connected to the final cathode of the string. Cut a female dupont jumper in half, and solder on a bunch of extra wire to reach from where the string is mounted to the LED power board. Cover the joint in heat shrink tubing.
+* The LED portion of the sensor boards will be chained together in groups of 22. The cathode of one board should go to the anode of the next. Female-ended Dupont connector jumper wires are suggested. At the start and end of each string of 22,  you'll need to connect the first anode to the POSITIVE pin of an LED string connector on the LED power board. The NEGATIVE pin of that string will be connected to the final cathode of the string. Cut a female dupont jumper in half, and solder on a bunch of extra wire to reach from where the string is mounted to the LED power board. Cover the joint in heat shrink tubing.
   * https://www.amazon.com/dp/B077N58HFK/
+* Each sensor board will have 1 two-wire connection to its corresponding ADC board. You'll probably need to make all 88 to 176 of those yourself. I suggest using twisted pair wire, which you can get in large quantities by buying bulk Cat5e cable (generally used for ethernet) and stripping the insulation off. That will yield 4 twisted pairs. Supplies for converting it are available from Pololu. (I've bought the supplies but haven't tried it yet!)
+  * https://www.pololu.com/product/1929 crimper
+  * https://www.pololu.com/product/1930 female crimp pins
+  * https://www.pololu.com/product/1901 2 pin housing
+
+### Mechanical
+
+All of my mounting holes are designed for M3 screws. The holes all have exposed metal pads tied to ground. I suggest using metallic screws and standoffs, so that the ground planes are connected. I think that will help reduce EMI.
+
+The ADC, main and LED boards have their 4 mounting holes in a 76.2mm (3 in) square.
+
+The pedal and MIDI boards have their mounting holes spaced by 40mm.
 
 # Notes by board
 
@@ -55,3 +67,46 @@ You need sources of +5V, +15V and +48V, all DC. Some slight adjustability in eac
 * There's a spot for a Really Big through hole cap. You probably don't need it!
   * If your +48V power cable is very very long, maybe it would be useful?
   * It's on the +48V rail, so you should choose something with a higher voltage rating than whatever the max of your +48V supply is. That probably means a >=60V cap, **not** a 50V cap!
+
+### Link adapter
+
+* The board is intended to be very adjustable. Make sure you understand the operation and install the parts necessary.
+* If you've already got a lot of FTDI cables, you could leave the FTDI chip and USB connector off, and just use the board for the RS485 transceiver and RJ45 jack(s).
+* You don't have to put both jacks on a board. If you're making two boards (reasonable), you could just put a "To Master" jack on one, and a "To ADC" jack on the other.
+* There's a two-pin header on the latest rev so you can measure the current going to the ADC board. If you don't want to do that, put on a shunt.
+* You can install some resistors and LEDs in the configurable area of the bottom left to get TX/RX activity lights, or whatever else you can configure the board for.
+* If you're going to power an ADC board with it, depending on what your ADC firmware does, you might need to program the FTDI chip to request more than the minimum 100mA from the USB host.
+
+### MIDI Board
+
+* You don't need to put on both Qwiic/easyC/I2C JST connectors if you don't want to.
+* Remember to set an I2C address.
+* You can omit the IN or OUT halves of the board if you don't want them, for whatever reason. If you omit the IN half you should still install R2 so the RX pin of the UART doesn't float.
+
+### Pedal board
+
+* The board is huge. Next rev will shrink it.
+* It requires a lot of pedal-specific customization. I haven't thought too hard about how to make it better.
+* Remember to set an I2C address
+* Another board where you can leave off one of the Qwiic/easyC/I2C headers if you want. Probably a good candidate for it, as the ADC will require constant polling.
+
+### ADC Board
+
+* Start with the surface mount parts first so you're not melting the large parts with your soldering iron while working on the small ones.
+* The MCP120 is probably optional.
+* All of the USB circuitry is optional. You can install a type A connector, or a header for use with a jack-to-header cable.
+* None of the UART, USB power, or external power pin headers are necessary.
+* None of the LEDs or their resistors are necessary, but the power one is nice.
+* IF your firmware doesn't draw much current, you can use a linear 3.3V regulator, and save a couple of dollars. If you don't know what you're going to run on the board, stick with the suggested VR05S3V3. Solder the surface mount electrolytic caps onto the board BEFORE the regulator.
+* If you don't want to do any debugging, you can leave the JTAG header off.
+* I suggest a shrouded connector for the cables running to the sensor boards.
+* RJ45 jack part number is 54601-908WPLF. On DigiKey as 609-5081-ND.
+* You'll need a lot of heat to solder the big tab on the analog rail voltage regulator. Don't be surprised.
+
+### Main board
+
+* Again, start with low, surface mount parts and work your way up in height.
+* Put the SMT electrolytics on before the 3.3V regulator.
+* Put all of the power output filtering caps / ferrite beads (left side of the board) on BEFORE the double-stacked RJ45 jacks, or you'll never get your iron in there.
+* The double RJ45 jacks are E5908-0T0343-L. 1840-1215-ND on DigiKey.
+* Like the ADC board, the JTAG header isn't required unless you want to debug the firmware.
