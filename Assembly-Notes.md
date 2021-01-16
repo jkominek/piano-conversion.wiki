@@ -7,6 +7,7 @@ They're intended for people interested in hand assembling boards for purposes of
 # Tools/skills necessary
 
 * Ability to solder 0.5mm pitch leaded parts.
+  * This is easier than you think, especially if you've got the suggested tools.
 * Soldering iron and solder appropriate for the task.
 * Solder flux. Please. Please use solder flux.
 * Some fine point tweezers.
@@ -15,8 +16,10 @@ They're intended for people interested in hand assembling boards for purposes of
 ### Suggested tools
 
 * Hot air rework station for fixing mistakes.
+  * Aoyue 968A is nice.
 * Optical magnification so you can check your work.
 * Digital multimeter with fine tipped probes, for checking your work.
+* Stickvise. With PTFE jaws.
 
 # System level assembly notes / parts
 
