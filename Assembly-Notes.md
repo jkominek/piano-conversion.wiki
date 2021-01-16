@@ -119,7 +119,7 @@ You need sources of +5V, +15V and +48V, all DC. Some slight adjustability in eac
 ### Main board
 
 * Again, start with low, surface mount parts and work your way up in height.
-* Put the SMT electrolytics on before the 3.3V regulator.
+* Put the SMT electrolytics on before the 3.3V regulator. Like the ADC board, you can **maybe** use a linear regulator instead of the suggested VR05S3V3 switcher, depending on what your firmware does with the processor.
 * Put all of the power output filtering caps / ferrite beads (left side of the board) on BEFORE the double-stacked RJ45 jacks, or you'll never get your iron in there.
 * The double RJ45 jacks are E5908-0T0343-L. 1840-1215-ND on DigiKey.
 * Like the ADC board, the JTAG header isn't required unless you want to debug the firmware.
