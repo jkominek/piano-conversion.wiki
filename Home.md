@@ -6,6 +6,8 @@ You can also just look at the [current issues](https://github.com/jkominek/piano
 
 # Notes
 
+* [[Contributing]] - suggestions on contributing
+
 * [[Assembly Notes]] - info on actually assembling the overall system, and individual boards. Currently targeted at developers!
 * [[Calibration Procedure]] - A rough sketch of what calibration will look like
 * [[Firmware implementation notes]] - Things to be remembered when writing/working on the firmware
