@@ -11,13 +11,15 @@ These would actually go into a finished product
 
 ### Main board
 
-* Rev 1 [Design](https://github.com/jkominek/piano-conversion/issues/23)
-* Rev 0 [Design](https://github.com/jkominek/piano-conversion/issues/9), [Bringup](https://github.com/jkominek/piano-conversion/issues/18)
+It is assumed that a rev 2 will be necessary.
+
+* Rev 1 [Design](https://github.com/jkominek/piano-conversion/issues/23), [Bringup](https://github.com/jkominek/piano-conversion/issues/35)
+* Rev 0 ★ [Design](https://github.com/jkominek/piano-conversion/issues/9), [Bringup](https://github.com/jkominek/piano-conversion/issues/18)
 
 ### ADC Board
 
-* Rev 2 [Design](https://github.com/jkominek/piano-conversion/issues/22)
-* Rev 1 [Design](https://github.com/jkominek/piano-conversion/issues/8), [Bringup](https://github.com/jkominek/piano-conversion/issues/15)
+* Rev 2 [Design](https://github.com/jkominek/piano-conversion/issues/22), [Bringup](https://github.com/jkominek/piano-conversion/issues/36)
+* Rev 1 ★ [Design](https://github.com/jkominek/piano-conversion/issues/8), [Bringup](https://github.com/jkominek/piano-conversion/issues/15)
 * Rev 0 ★ [Bringup](https://github.com/jkominek/piano-conversion/issues/7)
 
 ### Sensor board
@@ -26,18 +28,20 @@ These would actually go into a finished product
 
 ### LED power board
 
-* Rev 2 [Design](https://github.com/jkominek/piano-conversion/issues/27)
+* Rev 2 [Design](https://github.com/jkominek/piano-conversion/issues/27), [Bringup](https://github.com/jkominek/piano-conversion/issues/37)
 * Rev 1 ★ [Design](https://github.com/jkominek/piano-conversion/issues/10), [Bringup](https://github.com/jkominek/piano-conversion/issues/14)
 * Rev 0 ✗
 
 ### MIDI board
 
-* Rev 1 [Design](https://github.com/jkominek/piano-conversion/issues/24)
+* Rev 1 [Design](https://github.com/jkominek/piano-conversion/issues/24), [Bringup](https://github.com/jkominek/piano-conversion/issues/39)
 * Rev 0 ★ [Design](https://github.com/jkominek/piano-conversion/issues/12), [Bringup](https://github.com/jkominek/piano-conversion/issues/20)
 
 ### Pedal board
 
-* Rev 1 [Design](https://github.com/jkominek/piano-conversion/issues/26)
+It is expected that a rev 2 will be necessary.
+
+* Rev 1 [Design](https://github.com/jkominek/piano-conversion/issues/26), [Bringup](https://github.com/jkominek/piano-conversion/issues/38)
 * Rev 0 [Design](https://github.com/jkominek/piano-conversion/issues/13), [Bringup](https://github.com/jkominek/piano-conversion/issues/19)
 
 ### Networking board
