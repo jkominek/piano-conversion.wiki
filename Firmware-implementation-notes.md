@@ -12,6 +12,16 @@ After successful boot, all messages will use HDLC asynchronous framing. This ens
 
 ## Message types
 
+* successful boot
+* reboot
+* blink LED
+* status request
+* clock
+* sensor trip
+* configure sensor trip points / filtering
+* raw sensor data
+* configure raw sensor mode
+
 # Firmware design
 
 ## ADC Board
@@ -32,7 +42,7 @@ The next thread priority will concern itself with scanning the pedals, and makin
 
 Beneath that will be threads for scanning/updating the various other pieces of hardware attached to the system, and writing the overall MIDI queue to SD card.
 
-# Just some things to remember when implementing the firmware
+# Some things to remember when implementing the firmware
 
 ## Velocity and timing
 
