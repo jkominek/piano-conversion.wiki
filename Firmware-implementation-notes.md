@@ -12,7 +12,7 @@ After successful boot, all messages will use HDLC asynchronous framing. This ens
 
 ## Message types
 
-This represents what we'll call version 0 of the protocol. There is no need for forwards/backwards compatibility, as the main board should be able to reflash the ADC boards to make the compatible with it.
+This represents what we'll call version 0 of the protocol. There is no need for forwards/backwards compatibility, as the main board should be able to reflash the ADC boards to make them compatible with it.
 
 Message structure should probably be something like:
 
