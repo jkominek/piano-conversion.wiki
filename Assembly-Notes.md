@@ -56,6 +56,7 @@ You need sources of +5V, +15V and +48V, all DC. Some slight adjustability in eac
     * 952-3097-1-ND‎ female crimp pins
     * 952-2227-ND‎ 2 pin housing
     * less sure about the crimpers. lots of options, take a look at the Pololu ones and find something similar. perhaps 2229-TRF-4000-ND ?
+  * If you really don't want to make the cables yourself (and I wouldn't blame you), you could buy piles and piles of Digikey item AE9884-ND. I _believe_ that will work.
 * The USB header on the main board (and the ADC boards if you want it for some reason) is intended for use with something like this:
   * https://www.amazon.com/gp/product/B07DNN94JD/
 
