@@ -17,9 +17,11 @@ They're intended for people interested in hand assembling boards for purposes of
 
 * Hot air rework station for fixing mistakes.
   * Aoyue 968A is nice.
+  * Aoyue rework nozzle #1261 matches the TQFP-144 package of our microcontrollers, if you think you might need to take them back off a board.
 * Optical magnification so you can check your work.
 * Digital multimeter with fine tipped probes, for checking your work.
 * Stickvise. With PTFE jaws.
+* Very very optional: some sort of hot plate / board preheater. Can make life easier; much much easier if you have to fix mistakes.
 
 # System level assembly notes / parts
 
@@ -44,10 +46,16 @@ You need sources of +5V, +15V and +48V, all DC. Some slight adjustability in eac
 * The main board connects to the ADC boards with off-the-shelf ethernet cable. I'd suggest premade patch cables no longer than necessary, and chosen to ease cable management.
 * The LED portion of the sensor boards will be chained together in groups of 22. The cathode of one board should go to the anode of the next. Female-ended Dupont connector jumper wires are suggested. At the start and end of each string of 22,  you'll need to connect the first anode to the POSITIVE pin of an LED string connector on the LED power board. The NEGATIVE pin of that string will be connected to the final cathode of the string. Cut a female dupont jumper in half, and solder on a bunch of extra wire to reach from where the string is mounted to the LED power board. Cover the joint in heat shrink tubing.
   * https://www.amazon.com/dp/B077N58HFK/
-* Each sensor board will have 1 two-wire connection to its corresponding ADC board. You'll probably need to make all 88 to 176 of those yourself. I suggest using twisted pair wire, which you can get in large quantities by buying bulk Cat5e cable (generally used for ethernet) and stripping the insulation off. That will yield 4 twisted pairs. Supplies for crimping it are available from Pololu. (I've bought the supplies but haven't tried them yet!)
-  * https://www.pololu.com/product/1929 crimper
-  * https://www.pololu.com/product/1930 female crimp pins
-  * https://www.pololu.com/product/1901 2 pin housing
+* Each sensor board will have 1 two-wire connection to its corresponding ADC board. You'll probably need to make all 88 to 176 of those yourself. I suggest using twisted pair wire, which you can get in large quantities by buying bulk Cat5e cable (generally used for ethernet) and stripping the insulation off. That will yield 4 twisted pairs.
+  * Supplies for crimping it are available from Pololu. Confirmed working.
+    * https://www.pololu.com/product/1929 crimper
+      * also confirmed really inconvenient
+    * https://www.pololu.com/product/1930 female crimp pins
+    * https://www.pololu.com/product/1901 2 pin housing
+  * Alternative supplies from Digikey
+    * 952-3097-1-ND‎ female crimp pins
+    * 952-2227-ND‎ 2 pin housing
+    * less sure about the crimpers. lots of options, take a look at the Pololu ones and find something similar. perhaps 2229-TRF-4000-ND ?
 * The USB header on the main board (and the ADC boards if you want it for some reason) is intended for use with something like this:
   * https://www.amazon.com/gp/product/B07DNN94JD/
 
