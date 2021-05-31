@@ -33,7 +33,7 @@ Many messages from the ADC board should contain the clock, which would just be a
 <tr><td>successful boot</td><td>ADC</td><td>0x03</td><td>ADC announces reboot. Should follow with a status info message when initialization is complete.</td></tr>
 <tr><td>blink LED</td><td>Main</td><td>0x04</td><td>For physical identification purposes, ADC board should blink an LED.</td></tr>
 <tr><td>status request</td><td>Main</td><td>0x05</td><td>Main board wants full status from ADC board</td></tr>
-<tr><td>status info</td><td>Main</td><td>0x06</td><td>Full status report from ADC board. Should include some unique ID for the board (STM32s should have something burned in that we can use) so that we can identify which board is on what port automatically.</td></tr>
+<tr><td>status info</td><td>ADC</td><td>0x06</td><td>Full status report from ADC board. Should include some unique ID for the board (STM32s should have something burned in that we can use) so that we can identify which board is on what port automatically.</td></tr>
 <tr><td>clock</td><td>ADC</td><td>0x07</td><td>If the ADC board hasn't generated any clocked messages recently, it should send this. Recently should be maybe once per minute, according to the ADC timer.<td/></tr>
 <tr><td>sensor trip</td><td>ADC</td><td>0x08</td><td>Sent when an ADC board has detected reportable motion (key press, hammer strike, key release)</td></tr>
 <tr><td>configure sensor trip points / filtering</td><td>Main</td><td>0x09</td><td>Specifies how the ADC board should monitor a sensor; filter characteristics, rising/falling edge, what values to monitor around.</td></tr>
