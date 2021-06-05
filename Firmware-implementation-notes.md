@@ -12,7 +12,7 @@ After successful boot, all messages will use HDLC asynchronous framing. This ens
 
 ## Message types
 
-This represents what we'll call version 0 of the protocol. There is no need for forwards/backwards compatibility, as the main board should be able to reflash the ADC boards to make them compatible with it.
+This represents what we'll call version 0 of the protocol. There is no need for forwards/backwards compatibility, as the main board should be able to reflash the ADC boards to make them compatible with it. We'll try to avoid assigning message codes with a high bit of 1, to leave a stable space for anyone doing custom things in their firmware.
 
 Message structure should probably be something like:
 
@@ -39,6 +39,7 @@ Many messages from the ADC board should contain the clock, which would just be a
 <tr><td>configure sensor trip points / filtering</td><td>Main</td><td>0x09</td><td>Specifies how the ADC board should monitor a sensor; filter characteristics, rising/falling edge, what values to monitor around.</td></tr>
 <tr><td>raw sensor data</td><td>ADC</td><td>0x0A</td><td>A block of raw sensor data</td></tr>
 <tr><td>configure raw sensor mode</td><td>Main</td><td>0x0B</td><td>Configuration for raw sensor data; which channels, what frequency, pre/post filter, etc</td></tr>
+<tr><td>internal error</td><td>ADC</td><td>0x7F</td><td>Internally generated error. Probably followed by a reboot.</td></tr>
 </table>
 
 # Firmware design
