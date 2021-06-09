@@ -18,7 +18,7 @@ It is assumed that a rev 2 will be necessary.
 
 ### ADC Board
 
-* Rev 2 [Design](https://github.com/jkominek/piano-conversion/issues/22), [Bringup](https://github.com/jkominek/piano-conversion/issues/36)
+* Rev 2 ★ [Design](https://github.com/jkominek/piano-conversion/issues/22), [Bringup](https://github.com/jkominek/piano-conversion/issues/36)
 * Rev 1 ★ [Design](https://github.com/jkominek/piano-conversion/issues/8), [Bringup](https://github.com/jkominek/piano-conversion/issues/15)
 * Rev 0 ★ [Bringup](https://github.com/jkominek/piano-conversion/issues/7)
 
