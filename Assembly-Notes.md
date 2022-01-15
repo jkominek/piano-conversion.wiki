@@ -96,6 +96,7 @@ You need sources of +5V, +15V and +48V, all DC. Some slight adjustability in eac
 * The board is intended to be very adjustable. Make sure you understand the operation and install the parts necessary.
 * If you've already got a lot of FTDI cables, you could leave the FTDI chip and USB connector off, and just use the board for the RS485 transceiver and RJ45 jack(s).
 * You don't have to put both jacks on a board. If you're making two boards (reasonable), you could just put a "To Master" jack on one, and a "To ADC" jack on the other.
+  * You can't use the board to talk to both a master and an ADC board simultaneously. Nor can you use it to "sniff" the communications between the two boards.
 * There's a two-pin header on the latest rev so you can measure the current going to the ADC board. If you don't want to do that, put on a shunt.
 * You can install some resistors and LEDs in the configurable area of the bottom left to get TX/RX activity lights, or whatever else you can configure the board for.
 * If you're going to power an ADC board with it, depending on what your ADC firmware does, you might need to program the FTDI chip to request more than the minimum 100mA from the USB host.
@@ -108,8 +109,9 @@ You need sources of +5V, +15V and +48V, all DC. Some slight adjustability in eac
 
 ### Pedal board
 
-* The board is huge. Next rev will shrink it.
-* It requires a lot of pedal-specific customization. I haven't thought too hard about how to make it better.
+* It requires a lot of pedal-specific customization.
+  * Pedals (generally? always?) act as pots, or switches, but which pins they connect to which part of their connectors is manufacturer-specific. Depending on what pedal you're using, the appropriate configuration to get it to behave like a voltage divider feeding the ADC will vary.
+  * I haven't thought too hard about how to make it better.
 * Remember to set an I2C address
 * Another board where you can leave off one of the Qwiic/easyC/I2C headers if you want. Probably a good candidate for it, as the ADC will require constant polling.
 
@@ -133,3 +135,4 @@ You need sources of +5V, +15V and +48V, all DC. Some slight adjustability in eac
 * Put all of the power output filtering caps / ferrite beads (left side of the board) on BEFORE the double-stacked RJ45 jacks, or you'll never get your iron in there.
 * The double RJ45 jacks are E5908-0T0343-L. 1840-1215-ND on DigiKey.
 * Like the ADC board, the JTAG header isn't required unless you want to debug the firmware.
+  * The main board should be able to flash the ADC boards, but if you don't include the JTAG header, you'll be programming the main board over USB using the DFU features.
