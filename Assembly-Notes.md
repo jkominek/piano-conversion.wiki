@@ -11,13 +11,15 @@ They're intended for people interested in hand assembling boards for purposes of
 * Soldering iron and solder appropriate for the task.
 * Solder flux. Please. Please use solder flux.
 * Some fine point tweezers.
-* ST/Link for programming the boards via the JTAG header. The ST/Link-V2 is 497-10484-ND on DigiKey. There are slightly cheaper comparable products on Amazon which will require fiddling with a number of loose wires.
+* ST/Link for programming the boards via the JTAG header. The ST/Link-V2 is 497-10484-ND on DigiKey.
+  * There are slightly cheaper comparable products on Amazon which will require fiddling with a number of loose wires. See https://www.amazon.com/HiLetgo-Emulator-Downloader-Programmer-STM32F103C8T6/
 
 ### Suggested tools
 
 * Hot air rework station for fixing mistakes.
   * Aoyue 968A is nice.
   * Aoyue rework nozzle #1261 matches the TQFP-144 package of our microcontrollers, if you think you might need to take them back off a board.
+  * You'll never actually get a TQFP-144 off with just that nozzle. Plan to use the board preheater.
 * Optical magnification so you can check your work.
 * Digital multimeter with fine tipped probes, for checking your work.
 * Stickvise. With PTFE jaws.
@@ -117,13 +119,13 @@ You need sources of +5V, +15V and +48V, all DC. Some slight adjustability in eac
 
 ### ADC Board
 
-* Start with the surface mount parts first so you're not melting the large parts with your soldering iron while working on the small ones.
+* Start with the surface mount parts first so you're not melting the large parts with your soldering iron while working on the small ones. Also you can build confidence with the resistors and capacitors, and if you actually wreck the board while putting those on, you can just throw them away, and don't have to try and recover the parts.
 * The MCP120 is probably optional.
 * All of the USB circuitry is optional. You can install a type A connector, or a header for use with a jack-to-header cable.
 * None of the UART, USB power, or external power pin headers are necessary.
 * None of the LEDs or their resistors are necessary, but the power one is nice.
 * IF your firmware doesn't draw much current, you can use a linear 3.3V regulator, and save a couple of dollars. If you don't know what you're going to run on the board, stick with the suggested VR05S3V3. Solder the surface mount electrolytic caps onto the board BEFORE the regulator.
-* If you don't want to do any debugging, you can leave the JTAG header off.
+* If you don't want to do any debugging, you can leave the JTAG header off. You'll need to interact with the builtin bootloader either via the USB header (fastest) or the RS485 link and a link adapter. Definitely see the bootloader-related STM32H7 notes in the Wiki.
 * I suggest a shrouded connector for the cables running to the sensor boards.
 * RJ45 jack part number is 54601-908WPLF. On DigiKey as 609-5081-ND.
 * You'll need a lot of heat to solder the big tab on the analog rail voltage regulator. Don't be surprised.
