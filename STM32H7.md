@@ -28,6 +28,16 @@ While confirming that the ADC board UART could communicate over the RS485 link t
 
 I switched from using the CSI oscillator (+/-1% accurate) to the HSI (+/-0.5% accurate), and also adjusted the PLL settings so that the multipliers and divisors were smaller. I'm not positive I understand the PLL specifications in the data sheet, but I'm guessing wildly that they might cause another +/-1% error. Possibly exacerbated by the huge multipliers I had configured. That seems to have fixed the problem, and now the FT230XS can interpret the output of the STM32H743's UART at the full 3Mbit/s.
 
+## ADC
+
+I have not fully fleshed this out, let alone confirmed it with the data sheet or ST, but, it appears you can't clock the ADC too slowly.
+
+In 16 bit mode, running with ADC clocks from, maybe 10MHz to 40MHz (actual clock, after the double-secret extra clock/2 that happens on rev V silicon), the bottom 4 bits of my samples were usually zero. So if I plotted a histogram of a bunch of values that should be identical (constant input voltage) I'd get a gaussian spread across all the nearby samples which were divisible by 16. That can't possibly be an artifact of my analog stage. You can review the relevant schematics for rev2 of the ADC board in this repo; the ADCs are being fed by the direct output of an op amp. That's a nearly ideal input in the first place.
+
+Skipping the investigate process, my theory is that the SAR ADC samples the input voltage into a cap over X ADC cycles. Then, conversions happen in a fixed 8.5 cycles, regardless of how much wall time that corresponds to. If the 8.5 cycles is too long, the charge in the sampling cap can dissipate, so the lower bits preferentially become 0.
+
+The solution is to clock the ADC faster, and bump the sampling time up as necessary to ensure that the sampling cap can charge. Running the ADC at an actual 50 to 60MHz (keeping in mind the double-secret rev V clock/2 division), seems to get much better ADC results.
+
 # Noteworthy ST docs, and commentary
 
 ### [Reference Manual](https://www.st.com/resource/en/reference_manual/dm00314099-stm32h742-stm32h743753-and-stm32h750-value-line-advanced-armbased-32bit-mcus-stmicroelectronics.pdf)
