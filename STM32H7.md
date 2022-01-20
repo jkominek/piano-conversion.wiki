@@ -38,6 +38,8 @@ Skipping the investigate process, my theory is that the SAR ADC samples the inpu
 
 The solution is to clock the ADC faster, and bump the sampling time up as necessary to ensure that the sampling cap can charge. Running the ADC at an actual 50 to 60MHz (keeping in mind the double-secret rev V clock/2 division), seems to get much better ADC results.
 
+Triggering all 3 ADC conversions simultaneously also seems to be problematic. Setting one of the three (ADC 3) to trigger on the falling edge of the timer, instead of the rising edge, so it is converting when 1 & 2 aren't, also seems to improve the signal. (Dual interleaved mode, so that ADCs 1 and 2 aren't competing might also help, but proper configuration for that isn't immediately obvious.)
+
 # Noteworthy ST docs, and commentary
 
 ### [Reference Manual](https://www.st.com/resource/en/reference_manual/dm00314099-stm32h742-stm32h743753-and-stm32h750-value-line-advanced-armbased-32bit-mcus-stmicroelectronics.pdf)
