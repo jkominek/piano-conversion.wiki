@@ -40,6 +40,12 @@ The solution is to clock the ADC faster, and bump the sampling time up as necess
 
 Triggering all 3 ADC conversions simultaneously also seems to be problematic. Setting one of the three (ADC 3) to trigger on the falling edge of the timer, instead of the rising edge, so it is converting when 1 & 2 aren't, also seems to improve the signal. (Dual interleaved mode, so that ADCs 1 and 2 aren't competing might also help, but proper configuration for that isn't immediately obvious.)
 
+### ADC & DMA
+
+Trying to do a DMA transfer after every ADC conversion (or, really a sequence of 7-8 conversions) was causing dropped... conversions, transfers, or interrupts. Couldn't quite tell which.
+
+Increasing the DMA buffer size and doing a transfer every 4 conversions (sequence of) alleviated the dropped whatevers, and allowed the sampling rate to be increased from 15kHz to 16kHz.
+
 # Noteworthy ST docs, and commentary
 
 ### [Reference Manual](https://www.st.com/resource/en/reference_manual/dm00314099-stm32h742-stm32h743753-and-stm32h750-value-line-advanced-armbased-32bit-mcus-stmicroelectronics.pdf)
