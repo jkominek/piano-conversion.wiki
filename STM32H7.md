@@ -90,3 +90,8 @@ General notes on bootloader behavior across the product line, with separate sect
 ### [USART protocol used in the STM32 bootloader](https://www.st.com/content/ccc/resource/technical/document/application_note/51/5f/03/1e/bd/9b/45/be/CD00264342.pdf/files/CD00264342.pdf/jcr:content/translations/en.CD00264342.pdf)
 
 Covers the serial bootloader protocol. It should be possible to program/reprogram/upgrade boards already installed and enclosed in a piano, by first programming the main board via USB (using STProg), and then using the main board to reprogram all of the ADC boards over their RS485/UART links. It might even be worth leaving production ADC boards permanently in bootloader mode, and letting the main boards confirm their firmware version, and then command them to boot.
+
+### [Migration from RevY to RevV for STM32H743/753
+ and STM32H750 Value line microcontrollers](https://www.st.com/resource/en/application_note/dm00609692-migration-from-revy-to-revv-for-stm32h743753-and-stm32h750-value-line-microcontrollers-stmicroelectronics.pdf)
+
+The double secret rev V errata.
