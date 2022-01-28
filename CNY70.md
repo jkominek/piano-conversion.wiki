@@ -4,6 +4,14 @@ https://www.vishay.com/docs/83751/cny70.pdf
 
 It is a small epoxy-potted device containing an infrared LED, and an infrared sensitive phototransistor. A string of the LEDs can be powered together with a constant current source, ideally linear to eliminate noise. The phototransistor's signal can be read as part of a current loop, reducing stray noise.
 
+# Dimensional info
+
+The exterior dimensions are available in the data sheet, but how about the interior dimensions?
+
+The IR LED is ~0.845mm beneath the surface of the sensor. The phototransistor is ~0.69mm beneath the surface. Both measurements were taking with an optical inspection scope, by bringing the surface into focus, and then bringing the target into focus and measuring the movement of the optical stage. The depth of field is extremely shallow, so this makes a passable nondestructive measurement technique. In both cases the "surface" is the large flat area in the middle, not the raised lip around the case, nor the front of the optical window enclosing the semiconductors.
+
+The optical windows are, as specified in the data sheet, 1.8mm wide.
+
 # Operation
 
 The LED portion is relatively straightforward. Ideally we want to ensure constant optical power output, but we'll settle for extremely stable constant current supply and cross our fingers.
