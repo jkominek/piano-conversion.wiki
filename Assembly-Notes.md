@@ -52,7 +52,7 @@ You need sources of +5V, +15V and +48V, all DC. Some slight adjustability in eac
   * Supplies for crimping it are available from Pololu. Confirmed working.
     * https://www.pololu.com/product/1929 crimper
       * also confirmed really inconvenient
-    * https://www.pololu.com/product/1930 female crimp pins
+    * ~~https://www.pololu.com/product/1930 female crimp pins~~ The Digikey product is superior.
     * https://www.pololu.com/product/1901 2 pin housing
   * Alternative supplies from Digikey
     * 952-3097-1-ND‎ female crimp pins
