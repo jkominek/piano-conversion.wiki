@@ -20,6 +20,7 @@ The alternatives listed have NOT all been tested! Probably none of them have bee
 <td>TQFP-144</td>
 <td>3.3V</td>
 <td>STM32H753? 1MB or 2MB flash</td>
+<td></td>
 </td>
 <tr>
 <td>A M U</td>
