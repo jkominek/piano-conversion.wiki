@@ -18,7 +18,7 @@ The LED portion is relatively straightforward. Ideally we want to ensure constan
 
 The phototransistor is somewhat more subtle. We apply a voltage across the collector and emitter, and get our signal out as current on the collector pin. If you take a look at the I_c vs V_ce chart in the datasheet (figure 6) you'll notice that V_ce affects the current (along with the incoming infrared light which we actually want to measure). If we do the simple thing, and put a resistor above (or below) the phototransistor, and measure the voltage between the two, our signal becomes more complicated. As the current through the resistor rises, the voltage increases, which eats into V_ce. If our total voltage across the pair is V, then V - I_c(V_ce)*R = V_ce. That's a complication we might not want. We should really use a transimpedance amplifier, so that we can hold V_ce fixed. Since our current only ever flows in one direction, we can set the positive terminal of the amplifier to our V_Ref (2.00V), power the amp with V_DDA (3.3V), and we'll have plenty of headroom for even a non-rail-to-rail opamp to convert 0mA to V_ref.
 
-See the [analog stage theory of operation](Analog Stage Theory of Operation) for more details, and how this fits in to things.
+See the [Analog Stage Theory of Operation](Analog-Stage-Theory-of-Operation) for more details, and how this fits in to things.
 
 # Behavioral Notes
 
