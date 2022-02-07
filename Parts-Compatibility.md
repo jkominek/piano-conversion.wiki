@@ -55,7 +55,7 @@ The alternatives listed have NOT all been tested! Probably none of them have bee
 <td>USBLC6-2SC6</td>
 <td>SOT-23-6</td>
 <td>n/a</td>
-<td></td>
+<td>MAX3207EAUT (current board revs would need bodge wire!)</td>
 <td>USB appropriate</td>
 </tr>
 <tr>
