@@ -100,3 +100,7 @@ Covers the serial bootloader protocol. It should be possible to program/reprogra
 ### [Migration from RevY to RevV for STM32H743/753 and STM32H750 Value line microcontrollers](https://www.st.com/resource/en/application_note/dm00609692-migration-from-revy-to-revv-for-stm32h743753-and-stm32h750-value-line-microcontrollers-stmicroelectronics.pdf)
 
 The double secret rev V errata.
+
+### [EMC design guide for STM8, STM32 and Legacy MCUs](https://www.st.com/resource/en/application_note/an1709-emc-design-guide-for-stm8-stm32-and-legacy-mcus-stmicroelectronics.pdf)
+
+Notes on microcontroller configuration, firmware design, and PCB layout for managing EMC.
