@@ -18,6 +18,8 @@ The LED portion is relatively straightforward. Ideally we want to ensure constan
 
 The phototransistor is somewhat more subtle. We apply a voltage across the collector and emitter, and get our signal out as current on the collector pin. If you take a look at the I_c vs V_ce chart in the datasheet (figure 6) you'll notice that V_ce affects the current (along with the incoming infrared light which we actually want to measure). If we do the simple thing, and put a resistor above (or below) the phototransistor, and measure the voltage between the two, our signal becomes more complicated. As the current through the resistor rises, the voltage increases, which eats into V_ce. If our total voltage across the pair is V, then V - I_c(V_ce)*R = V_ce. That's a complication we might not want. We should really use a transimpedance amplifier, so that we can hold V_ce fixed. Since our current only ever flows in one direction, we can set the positive terminal of the amplifier to our V_Ref (2.00V), power the amp with V_DDA (3.3V), and we'll have plenty of headroom for even a non-rail-to-rail opamp to convert 0mA to V_ref.
 
+See the [analog stage theory of operation](Analog Stage Theory of Operation) for more details, and how this fits in to things.
+
 # Behavioral Notes
 
 The phototransistor demonstrated a sensitive to my white LED bench light. 120Hz ripple was present on the output when my light was on, and was eliminated when the sensor was covered by something opaque.
@@ -25,6 +27,8 @@ The phototransistor demonstrated a sensitive to my white LED bench light. 120Hz 
 CyberGene has also demonstrated that his piano is sensitive to sunlight, which does has an infrared component.
 
 Care should be taken when designing mechanisms/enclosures to reduce the stray light that the sensors are subjected to.
+
+Per fig 4 of the data sheet, our current transfer ratio varies with temperature. Calibration should be performed after the system has had time to reach a equilibrium temperature. The power we're dropping in the LEDs (~30mW) will act to warm them all slightly. The variation is small enough that the system will probably be reasonable to use immediately after power on, without any sort of temperature adjustment.
 
 # Figure 9 Data Extraction
 
