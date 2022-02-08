@@ -103,7 +103,7 @@ The alternatives listed have NOT all been tested! Probably none of them have bee
 <td>O 20,0-JO32-B-1V3-1-T1-LF</td>
 <td>"4-SMD"</td>
 <td>3.3V</td>
-<td></td>
+<td>OT322520MJBA4SL</td>
 <td>Absolute and temperature stability</td>
 </tr>
 <tr>
@@ -120,20 +120,20 @@ The alternatives listed have NOT all been tested! Probably none of them have bee
 <td>9</td>
 <td>M</td>
 <td>N-channel FET</td>
-<td>?</td>
+<td></td>
 <td>SOT-23-3</td>
 <td>n/a</td>
-<td></td>
+<td>DMG3414UN KI2312</td>
 <td>Low Rdson</td>
 </tr>
 <tr>
 <td>8</td>
 <td>M</td>
 <td>P-channel FET</td>
-<td>?</td>
+<td>SI2365EDS-T1-GE3</td>
 <td>SOT-23-3</td>
 <td>n/a</td>
-<td></td>
+<td>AP3415E</td>
 <td>Low Rdson</td>
 </tr>
 <tr>
@@ -183,7 +183,7 @@ The alternatives listed have NOT all been tested! Probably none of them have bee
 <td>O 8,0-JO32-B-1V3-1-T1-LF</td>
 <td>"4-SMD"</td>
 <td>3.3V</td>
-<td>Lots of options, including using other frequencies</td>
+<td>OT32258MJBA4SL ; Other frequencies also options</td>
 <td>Cheap</td>
 </tr>
 <tr>
