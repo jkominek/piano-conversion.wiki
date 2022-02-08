@@ -2,10 +2,13 @@ Since this project is intended to be assembled by a variety of sources, I'm goin
 
 The alternatives listed have NOT all been tested! Probably none of them have been tested! They looked ok on very quick inspection of the data sheet. You should double check these things. Obviously the footprint and pinouts will need to match, and I'll make a quick note of the most important other attribute to look out for.
 
+"Count" is how many you'd need for an absolutely maxed out version of this project.
+
 "Boards" is a rough indicator of which boards you'll find the part used on. **A**DC, **M**ain, (**U**SB) Link, **L**ED Power, MI**D**I, **P**edal. A question mark indicates the part is optional on that part.
 
 <table>
 <tr>
+<td>Count</td>
 <td>Boards</td>
 <td>Function</td>
 <td>Designed / tested</td>
@@ -14,6 +17,7 @@ The alternatives listed have NOT all been tested! Probably none of them have bee
 <td>Alternatives</td>
 <td>Important</td>
 </tr>
+<td>9</td>
 <td>A M</td>
 <td>MCU</td>
 <td>STM32H743</td>
@@ -23,6 +27,7 @@ The alternatives listed have NOT all been tested! Probably none of them have bee
 <td></td>
 </td>
 <tr>
+<td>16</td>
 <td>A M U</td>
 <td>RS-485 transceiver</td>
 <td>ISL83490</td>
@@ -32,6 +37,7 @@ The alternatives listed have NOT all been tested! Probably none of them have bee
 <td>Full duplex, >=3Mbps</td>
 </tr>
 <tr>
+<td>48</td>
 <td>A</td>
 <td>Quad op amp</td>
 <td>LM324LVIPWR</td>
@@ -41,15 +47,47 @@ The alternatives listed have NOT all been tested! Probably none of them have bee
 <td>Low noise, low bias current</td>
 </tr>
 <tr>
+<td>9</td>
 <td>A M</td>
 <td>3.3V Switching Regulator</td>
-<td></td>
+<td>VR05S3V3</td>
 <td>3 SIP / TO-220</td>
 <td>5V</td>
-<td></td>
+<td>MEZD71201A-F (tall!)</td>
 <td>Minimal external circuitry</td>
 </tr>
 <tr>
+<td>8</td>
+<td>A</td>
+<td>4.5V Linear Regulator</td>
+<td></td>
+<td>SOT-23-5</td>
+<td>5V</td>
+<td>MAX8510 TLV70245DBVR LP2985AIM5-4.5</td>
+<td>Low noise</td>
+</tr>
+<tr>
+<td>8</td>
+<td>A</td>
+<td>3.3V Linear Regulator</td>
+<td></td>
+<td>SOT-23-5</td>
+<td>5V</td>
+<td>TCR3UF33A NCP115ASN330T2G AP2127K-3.3TRG1 WL9003S5-33 LN1154B332MR-G LP3992-33B5F BCT2019EUKV33</td>
+<td>Low noise</td>
+</tr>
+<tr>
+<td>8</td>
+<td>A</td>
+<td>2.0V Precision Voltage Reference</td>
+<td></td>
+<td>SOT-23-5</td>
+<td>5V</td>
+<td>MAX8510@1.8V LM4120 REF2920</td>
+<td>Low noise</td>
+</tr>
+<tr>
+<td>1-9</td>
 <td>A? M</td>
 <td>USB ESD Protection</td>
 <td>USBLC6-2SC6</td>
@@ -59,24 +97,27 @@ The alternatives listed have NOT all been tested! Probably none of them have bee
 <td>USB appropriate</td>
 </tr>
 <tr>
+<td>1</td>
 <td>M</td>
 <td>20MHz oscillator</td>
-<td>?</td>
-<td>?</td>
+<td>O 20,0-JO32-B-1V3-1-T1-LF</td>
+<td>"4-SMD"</td>
 <td>3.3V</td>
 <td></td>
 <td>Absolute and temperature stability</td>
 </tr>
 <tr>
+<td>1</td>
 <td>M</td>
 <td>MicroSD card socket</td>
-<td>?</td>
-<td>custom?</td>
+<td>114-00841-68</td>
+<td>unique?</td>
 <td>n/a</td>
 <td></td>
 <td></td>
 </tr>
 <tr>
+<td>9</td>
 <td>M</td>
 <td>N-channel FET</td>
 <td>?</td>
@@ -86,6 +127,7 @@ The alternatives listed have NOT all been tested! Probably none of them have bee
 <td>Low Rdson</td>
 </tr>
 <tr>
+<td>8</td>
 <td>M</td>
 <td>P-channel FET</td>
 <td>?</td>
@@ -95,6 +137,7 @@ The alternatives listed have NOT all been tested! Probably none of them have bee
 <td>Low Rdson</td>
 </tr>
 <tr>
+<td>8</td>
 <td>L</td>
 <td>Single op amp</td>
 <td>MCP6V51</td>
@@ -104,15 +147,17 @@ The alternatives listed have NOT all been tested! Probably none of them have bee
 <td>Low drift</td>
 </tr>
 <tr>
+<td>8</td>
 <td>L</td>
-<td>Power MOSFET</td>
-<td>?</td>
+<td>N-chan Power MOSFET</td>
+<td>IRF610</td>
 <td>TO-220</td>
 <td>n/a</td>
-<td></td>
-<td>Broad linear region</td>
+<td>too many to count</td>
+<td>Broad linear region; Pins are GDS</td>
 </tr>
 <tr>
+<td>17</td>
 <td>A M L</td>
 <td>Indicator LEDs</td>
 <td>Various</td>
@@ -122,6 +167,7 @@ The alternatives listed have NOT all been tested! Probably none of them have bee
 <td> >=20mA continuous current, Pretty colors</td>
 </tr>
 <tr>
+<td>1</td>
 <td>L?</td>
 <td>I2C I/O</td>
 <td>MCP23017</td>
@@ -131,15 +177,17 @@ The alternatives listed have NOT all been tested! Probably none of them have bee
 <td>Features</td>
 </tr>
 <tr>
+<td>1</td>
 <td>D</td>
 <td>8MHz oscillator</td>
-<td>?</td>
-<td>?</td>
+<td>O 8,0-JO32-B-1V3-1-T1-LF</td>
+<td>"4-SMD"</td>
 <td>3.3V</td>
-<td>Lots of options, including other frequencies</td>
+<td>Lots of options, including using other frequencies</td>
 <td>Cheap</td>
 </tr>
 <tr>
+<td>1</td>
 <td>D</td>
 <td>I2C UART</td>
 <td>SC16IS740</td>
@@ -149,6 +197,7 @@ The alternatives listed have NOT all been tested! Probably none of them have bee
 <td>Software compatibility with original part?</td>
 </tr>
 <tr>
+<td>1</td>
 <td>D</td>
 <td>Optoisolator</td>
 <td>TLP185(SE</td>
@@ -158,6 +207,7 @@ The alternatives listed have NOT all been tested! Probably none of them have bee
 <td>Consult MIDI spec</td>
 </tr>
 <tr>
+<td>1</td>
 <td>D</td>
 <td>NOT gate</td>
 <td>74LVC1G07</td>
@@ -167,6 +217,7 @@ The alternatives listed have NOT all been tested! Probably none of them have bee
 <td></td>
 </tr>
 <tr>
+<td>1</td>
 <td>P</td>
 <td>I2C ADC</td>
 <td>ADS7830</td>
@@ -176,6 +227,7 @@ The alternatives listed have NOT all been tested! Probably none of them have bee
 <td></td>
 </tr>
 <tr>
+<td>4</td>
 <td>D</td>
 <td>Pedal jack</td>
 <td>SJ-63053A</td>
