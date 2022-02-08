@@ -209,11 +209,11 @@ The alternatives listed have NOT all been tested! Probably none of them have bee
 <tr>
 <td>1</td>
 <td>D</td>
-<td>NOT gate</td>
-<td>74LVC1G07</td>
+<td>Open drain buffer</td>
+<td>74LVC1G07GW</td>
 <td>SC-70-5</td>
 <td>n/a</td>
-<td></td>
+<td>SN74LVC1G07DBVR</td>
 <td></td>
 </tr>
 <tr>
