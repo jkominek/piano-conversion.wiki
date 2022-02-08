@@ -193,7 +193,7 @@ The alternatives listed have NOT all been tested! Probably none of them have bee
 <td>SC16IS740</td>
 <td>TSSOP-16</td>
 <td>3.3V</td>
-<td></td>
+<td>Nothing?</td>
 <td>Software compatibility with original part?</td>
 </tr>
 <tr>
