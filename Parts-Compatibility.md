@@ -236,6 +236,16 @@ The alternatives listed have NOT all been tested! Probably none of them have bee
 <td></td>
 <td>Footprint only</td>
 </tr>
+<tr>
+<td>4</td>
+<td>M</td>
+<td>Dual 8P8C connectors</td>
+<td>E5908-0T0343-L</td>
+<td>custom?</td>
+<td></td>
+<td></td>
+<td>Footprint</td>
+</tr>
 </table>
 
 Definitely some parts missing off the LED power board. The design may shift.
