@@ -6,13 +6,18 @@ They're intended for people interested in hand assembling boards for purposes of
 
 # Tools/skills necessary
 
+If you find some Chinese board house to do the necessary SMT assembly, that just gets you out of having to solder fine-pitch parts. All boards still have some through-hole components. The main board has the SD card socket on the underside, which assembly houses won't handle. There will probably be a few other small issues like that.
+
+All products listed are examples, I haven't necessarily tried them.
+
 * Ability to solder 0.5mm pitch leaded parts.
   * This is easier than you think, especially if you've got the suggested tools.
 * Soldering iron and solder appropriate for the task.
 * Solder flux. Please. Please use solder flux.
 * Some fine point tweezers.
+  * https://www.amazon.com/dp/B07D6JXD7J/
 * ST/Link for programming the boards via the JTAG header. The ST/Link-V2 is 497-10484-ND on DigiKey.
-  * There are slightly cheaper comparable products on Amazon which will require fiddling with a number of loose wires. See https://www.amazon.com/HiLetgo-Emulator-Downloader-Programmer-STM32F103C8T6/
+  * There are slightly cheaper comparable products on Amazon which will require fiddling with a number of loose wires. See https://www.amazon.com/dp/B07SQV6VLZ/
 
 ### Suggested tools
 
@@ -20,10 +25,16 @@ They're intended for people interested in hand assembling boards for purposes of
   * Aoyue 968A is nice.
   * Aoyue rework nozzle #1261 matches the TQFP-144 package of our microcontrollers, if you think you might need to take them back off a board.
   * You'll never actually get a TQFP-144 off with just that nozzle. Plan to use the board preheater.
+  * https://www.amazon.com/dp/B006FA481G/
 * Optical magnification so you can check your work.
+  * https://www.amazon.com/dp/B08BCBK6WX/
 * Digital multimeter with fine tipped probes, for checking your work.
+  * https://www.sparkfun.com/products/18342
 * Stickvise. With PTFE jaws.
+  * https://www.amazon.com/dp/B01LJO45W4/
+  * https://www.amazon.com/dp/B01N5EDO1A/
 * Very very optional: some sort of hot plate / board preheater. Can make life easier; much much easier if you have to fix mistakes.
+  * https://www.amazon.com/dp/B07QKBQ717/
 
 # System level assembly notes / parts
 
@@ -59,7 +70,8 @@ You need sources of +5V, +15V and +48V, all DC. Some slight adjustability in eac
     * 952-2227-ND‎ 2 pin housing
     * less sure about the crimpers. lots of options, take a look at the Pololu ones and find something similar. perhaps 2229-TRF-4000-ND ?
 * The USB header on the main board (and the ADC boards if you want it for some reason) is intended for use with something like this:
-  * https://www.amazon.com/gp/product/B07DNN94JD/
+  * https://www.amazon.com/dp/B07DNN94JD/
+  * https://www.amazon.com/dp/B06Y5KZC9W/
 
 ### Mechanical
 
@@ -100,7 +112,7 @@ You need sources of +5V, +15V and +48V, all DC. Some slight adjustability in eac
   * You can't use the board to talk to both a master and an ADC board simultaneously. Nor can you use it to "sniff" the communications between the two boards.
 * There's a two-pin header on the latest rev so you can measure the current going to the ADC board. If you don't want to do that, put on a shunt.
 * You can install some resistors and LEDs in the configurable area of the bottom left to get TX/RX activity lights, or whatever else you can configure the board for.
-* If you're going to power an ADC board with it, depending on what your ADC firmware does, you might need to program the FTDI chip to request more than the minimum 100mA from the USB host.
+* If you're going to power an ADC board with it, depending on what your ADC firmware does, you might need to program the FTDI chip to request more than the minimum 100mA from the USB host (depends on the USB host, probably).
 
 ### MIDI Board
 
@@ -114,26 +126,28 @@ You need sources of +5V, +15V and +48V, all DC. Some slight adjustability in eac
   * Pedals (generally? always?) act as pots, or switches, but which pins they connect to which part of their connectors is manufacturer-specific. Depending on what pedal you're using, the appropriate configuration to get it to behave like a voltage divider feeding the ADC will vary.
   * I haven't thought too hard about how to make it better.
 * Remember to set an I2C address
-* Another board where you can leave off one of the Qwiic/easyC/I2C headers if you want. Probably a good candidate for it, as the ADC will require constant polling.
+* Another board where you can leave off one of the Qwiic/easyC/I2C headers if you want. Probably a good candidate for it, as the ADC will require "constant" polling (somewhere in the range of 10Hz to 100Hz I expect).
 
 ### ADC Board
 
 * Start with the surface mount parts first so you're not melting the large parts with your soldering iron while working on the small ones. Also you can build confidence with the resistors and capacitors, and if you actually wreck the board while putting those on, you can just throw them away, and don't have to try and recover the parts.
-* The MCP120 is probably optional.
+* The MCP120 is optional, and will probably be removed from future PCB designs.
 * All of the USB circuitry is optional. You can install a type A connector, or a header for use with a jack-to-header cable.
 * None of the UART, USB power, or external power pin headers are necessary.
 * None of the LEDs or their resistors are necessary, but the power one is nice.
-* IF your firmware doesn't draw much current, you can use a linear 3.3V regulator, and save a couple of dollars. If you don't know what you're going to run on the board, stick with the suggested VR05S3V3. Solder the surface mount electrolytic caps onto the board BEFORE the regulator.
+* IF your firmware doesn't draw much current, you can use a linear 3.3V regulator, and save a couple of dollars per board. If you don't know what you're going to run on the board, stick with the suggested VR05S3V3. Solder the surface mount electrolytic caps onto the board BEFORE the regulator.
+  * Based on my rough measurements during development, a linear regulator dropping 5V to 3.3V will be shedding about 0.25W of heat. A TO-220 will have a junction-to-ambient coefficient of 20C/W, so you're looking at a 5C rise in that regulator. Not actually a problem in that location.
 * If you don't want to do any debugging, you can leave the JTAG header off. You'll need to interact with the builtin bootloader either via the USB header (fastest) or the RS485 link and a link adapter. Definitely see the bootloader-related STM32H7 notes in the Wiki.
 * I suggest a shrouded connector for the cables running to the sensor boards.
 * RJ45 jack part number is 54601-908WPLF. On DigiKey as 609-5081-ND.
 * You'll need a lot of heat to solder the big tab on the analog rail voltage regulator. Don't be surprised.
+  * I'm going to try and remove those big tabbed regulators from the design, so maybe it won't be a problem by the time you read this.
 
 ### Main board
 
 * Again, start with low, surface mount parts and work your way up in height.
 * Put the SMT electrolytics on before the 3.3V regulator. Like the ADC board, you can **maybe** use a linear regulator instead of the suggested VR05S3V3 switcher, depending on what your firmware does with the processor.
-* Put all of the power output filtering caps / ferrite beads (left side of the board) on BEFORE the double-stacked RJ45 jacks, or you'll never get your iron in there.
+* Put all of the power output filtering caps / ferrite beads (left side of the board) on BEFORE the double-stacked RJ45 jacks, or they'll be a pain in the ass.
 * The double RJ45 jacks are E5908-0T0343-L. 1840-1215-ND on DigiKey.
 * Like the ADC board, the JTAG header isn't required unless you want to debug the firmware.
   * The main board should be able to flash the ADC boards, but if you don't include the JTAG header, you'll be programming the main board over USB using the DFU features.
