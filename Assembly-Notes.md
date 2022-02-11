@@ -6,7 +6,7 @@ They're intended for people interested in hand assembling boards for purposes of
 
 # Tools/skills necessary
 
-If you find some Chinese board house to do the necessary SMT assembly, that just gets you out of having to solder fine-pitch parts. All boards still have some through-hole components. The main board has the SD card socket on the underside, which assembly houses won't handle. There will probably be a few other small issues like that.
+If you find some Chinese board house to do the necessary SMT assembly, that just gets you out of having to solder fine-pitch parts. All boards still have some through-hole components. The main board has the SD card socket on the underside, which discount assembly houses usually won't handle. (They only do single-sided assembly.) There will probably be a few other small issues like that.
 
 All products listed are examples, I haven't necessarily tried them.
 
