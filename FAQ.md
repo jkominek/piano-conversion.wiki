@@ -7,6 +7,8 @@ Every comparator requires a reference voltage to compare against. His design had
 3. Quality trimpots from reputable sources are more than 1 US dollar each. That's a lot of money sunk in just trimpots.
 4. Even if I did want to turn all those knobs, that's an involved manual calibration step. Calibration implies the existence of recalibration. I'm sure as hell not tweaking 384 knobs.
 
+See the ["Resolution"](https://github.com/jkominek/piano-conversion/discussions/31) discussion for some further notes and conversation on the subject of ADC vs comparator.
+
 ## Why are you putting sensors on the hammers and key sticks? CyberGene only needed them on the hammer shank / key stick / whatever.
 
 1. I think of my system as sort of a piano body into which your action can slide into, and out of, as if it were a normal grand piano. Ideally this system will see use by people who are not piano techs, and cannot regulate their own action. That means some piano tech, the poor bastard, has to be able to pull the action out to work on it. That is complicated if we've attached a bunch of stuff to the action rails, or put in anything which blocks the direct pull out of the action.
