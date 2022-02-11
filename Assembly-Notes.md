@@ -12,7 +12,13 @@ All products listed are examples, I haven't necessarily tried them.
 
 * Ability to solder 0.5mm pitch leaded parts.
   * This is easier than you think, especially if you've got the suggested tools.
+  * https://www.youtube.com/watch?v=f9fbqks3BS8
+    * Demonstrates 0604 parts on 0805 pads. (My designs use 0805 parts.)
+    * You could use more flux than this guy does. You can always use more flux.
+  * https://www.youtube.com/watch?v=b9FC9fAlfQE
+    * Specifically demonstrates doing a 0.5mm TQFP, which is the hardest kind of part on my boards. He's using a relatively large soldering iron tip and still getting the job done just fine.
 * Soldering iron and solder appropriate for the task.
+  * Fine point iron, and thin solder. Using the lowest temperature solder you can afford might make things easier if you've got to perform rework.
 * Solder flux. Please. Please use solder flux.
 * Some fine point tweezers.
   * https://www.amazon.com/dp/B07D6JXD7J/
