@@ -103,7 +103,7 @@ The alternatives listed have NOT all been tested! Probably none of them have bee
 <td>O 20,0-JO32-B-1V3-1-T1-LF</td>
 <td>"4-SMD"</td>
 <td>3.3V</td>
-<td>OT322520MJBA4SL</td>
+<td>OT322520MJBA4SL Q33310F70051500</td>
 <td>Absolute and temperature stability</td>
 </tr>
 <tr>
