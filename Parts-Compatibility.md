@@ -203,8 +203,8 @@ The alternatives listed have NOT all been tested! Probably none of them have bee
 <td>TLP185(SE</td>
 <td>SOIC-6</td>
 <td>n/a</td>
-<td></td>
-<td>Consult MIDI spec</td>
+<td>TLP183(TPL,E</td>
+<td>Footprint; Consult MIDI spec</td>
 </tr>
 <tr>
 <td>1</td>
