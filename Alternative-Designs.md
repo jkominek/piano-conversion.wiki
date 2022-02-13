@@ -30,6 +30,26 @@ Teensies are relatively quite expensive. I don't remember my calculations from t
 
 # Other designs
 
+## Raspberry Pi RP2040
+
+(Note that "Raspberry Pi" is a company name. The product name is "Model $X", "Pico", "RP2040" or something. The Pico is wildly different from the the Models 1/2/3/4. It is powered by the RP2040 microcontroller. Familiarize yourself with the differences before proceeding.)
+
+(Reference to [Characterizing the Pico ADC](https://pico-adc.markomo.me/) here.)
+
+We can get a ~20kHz sampling rate of the 22 channels on the STM32H7. What if you want a dramatically higher sampling rate, for whatever reason (and you're willing to lower your sampling resolution)?
+
+The RP2040 has an ADC with a sampling rate of 500kS/s, and a 4 channel mux. So we can get 2 channels of 250kS/s or 4 channels of 125kS/s. Take your pick, we'd need somewhere between 6 and 11 of them on a single board. The RP2040 has no flash or nonvolatile storage of its own, so we'd also need to provide external storage for every one of them to hold its own. We also need to provide some linkage from the RP2040 to whatever is going to synthesize our system's final MIDI output. That's somewhere between 48 and 88 RP2040s communicating to something. There aren't many somethings which can receive "fast" data streams from that many devices. We'll need an intermediate.
+
+So we're back to something kind of like my current design, with ~8 ADC boards talking to a main board. But the ADC boards have 6-11 RP2040s, something to take digital data streams from them, and package it up into one outgoing stream for the main board.
+
+11 * 500kS/s * 12 bit/sample = ~8.25Mbit/second. We could bring that over one or two SPI buses to a microcontroller. But we can't do much with it. 5.5MS/s would leave a 480MHz processor with 87 cycles per second, and we've got overhead to account for. Anything we could safely fit on there we could just run on the RP2040s themselves. They could then signal an interrupt when something interesting happens, and then store a record of whatever it was to be picked up by a SPI read. Our aggregating microcontroller then needs 11 inputs for these signals, 11 chip selects to signal which part to read from, and a SPI interface (CLK, MOSI, MISO). That's 25 digital IO. Then a UART for upstream communication, and we could fit all of this into a 44 pin part.
+
+But what about program storage for the RP2040s? 11 flash chips seems like a pain, and will about double the cost of using the RP2040s.
+
+Instead I _think_ you could get the microcontroller to either pretend to be a QSPI device, and have the RP2040s read their program from it, or have it sequentially turn them on, so only one is attempting to read from the QSPI at once. If the first thing they do is copy their program to SRAM and run off of that, they might(?) be able to share.
+
+Finally we've got to deal with the RP2040 package itself. They're leadless 0.4mm pitch 56-QFN devices. That is possible to hand solder, but you'd really want to use an assembly house for it.
+
 ## FPGAs
 
 Ok, we've established that DACs and comparators are a route, but DACs aren't common. But, we can actually make DACs, if we pipe a high frequency square wave through a low-pass filter, the output will be a voltage proportional to the duty cycle of the square wave. Where can we get high frequency square waves with varying duty cycle?
