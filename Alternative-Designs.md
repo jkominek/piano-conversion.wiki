@@ -55,3 +55,15 @@ Developing "firmware" or whatever you want to call it for FPGAs is also a more s
 If you could design and spin ASICs, cramming a bunch of DACs and comparators onto a chip would be trivial. You could use standard DAC designs, without the fast clocks, and the DAC could be directly attached to the comparator internally, so you'd just bring one pin out per sensor. One or two chips could cover all the sensors in a piano easily.
 
 If you get the design right the first time the first chip will cost you >$10k, and the rest a few pennies each.
+
+# Things that probably won't work, at all
+
+## Analog differentiation of the sensor signal
+
+Idea here is that you differentiate the position signal in analog circuitry, so your ADC converts voltages which are directly proportional to velocity.
+
+The problem is that physically realizable differentiators have limited bandwidth. I'm about 95% sure that the bandwidth necessary to stabilize a differentiator of our signals would require a prohibitive GBW from the op amps used. (Prohibitive means something between "the op amps simply don't exist" and "maybe they exist but i can't afford to buy a single one, let alone 176".)
+
+An ideal differentiator would be great, but this seems to be one of the many cases where we can't reach ideal.
+
+We'd probably still need to measure the position signal with an ADC. So we've doubled our ADC channel requirements. They might not all need to be measured very quickly, so that would "help". (Basically it adds enough extra complexity that I'm unwilling to take the time to bring that 95% above to 99.9%, because then I'd still have this hassle to deal with.)
