@@ -49,3 +49,9 @@ Now, why didn't I pursue that?
 We need 2 DACs and 2 comparators per sensor. The comparators are taking up two IO pins. That's 6 IO pins per sensor. Suppose we want to get 22 sensors onto a single FPGA, the same way my design gets 22 channels into a single microcontroller. That alone will consume 132 IO pins; there'd probably be a couple dozen power and debug pins, so we'd be looking at some >144 pin package. There are FPGAs in packages with leads, going up to about 240 total pins. Of the ones available from Digikey, they start at $16.  I'm not sure the cheap ones would have enough programmable logic in them for the task. It looks like the ~$30 parts would be more appropriate. (Why not unleaded packages, like BGAs? They basically require professional assembly. I realize the average person reading this is probably convinced they couldn't assemble the boards I've designed, but since they don't possess the skills necessary, they're not actually qualified to asses how hard it would be to acquire the skills.)
 
 Developing "firmware" or whatever you want to call it for FPGAs is also a more specialized skill. I've done it, and could probably do it again, but it would dramatically limit the set of people who could participate in the project. If the STCubeIDE development environment and low-level C looks intimidating, VHDL/Verilog would be worse. FPGA manufacturers still like to charge (lots of) money for their software tools, another limitation.
+
+## ASICs
+
+If you could design and spin ASICs, cramming a bunch of DACs and comparators onto a chip would be trivial. You could use standard DAC designs, without the fast clocks, and the DAC could be directly attached to the comparator internally, so you'd just bring one pin out per sensor. One or two chips could cover all the sensors in a piano easily.
+
+If you get the design right the first time the first chip will cost you >$10k, and the rest a few pennies each.
