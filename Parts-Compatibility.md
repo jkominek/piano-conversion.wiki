@@ -123,7 +123,7 @@ The alternatives listed have NOT all been tested! Probably none of them have bee
 <td></td>
 <td>SOT-23-3</td>
 <td>n/a</td>
-<td>DMG3414UN KI2312</td>
+<td>PMV15ENEAR DMG3414UN KI2312</td>
 <td>Low Rdson</td>
 </tr>
 <tr>
