@@ -63,7 +63,7 @@ The alternatives listed have NOT all been tested! Probably none of them have bee
 <td></td>
 <td>SOT-23-5</td>
 <td>5V</td>
-<td>MAX8510 TLV70245DBVR LP2985AIM5-4.5</td>
+<td>MAX8510EXK45+T TLV70245DBVR LP2985AIM5-4.5</td>
 <td>Low noise</td>
 </tr>
 <tr>
@@ -83,7 +83,7 @@ The alternatives listed have NOT all been tested! Probably none of them have bee
 <td></td>
 <td>SOT-23-5</td>
 <td>5V</td>
-<td>MAX8510@1.8V LM4120 REF2920</td>
+<td>MAX8510@1.8V LM4120IM5-2.0 REF2920</td>
 <td>Low noise</td>
 </tr>
 <tr>
