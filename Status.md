@@ -28,7 +28,9 @@ It is assumed that a rev 2 will be necessary.
 
 ### LED power board
 
-* Rev 2 [Design](https://github.com/jkominek/piano-conversion/issues/27), [Bringup](https://github.com/jkominek/piano-conversion/issues/37)
+* Rev 3 [Design](https://github.com/jkominek/piano-conversion/issues/42)
+* Rev 2 ★ [Design](https://github.com/jkominek/piano-conversion/issues/27), [Bringup](https://github.com/jkominek/piano-conversion/issues/37)
+  * Didn't test the MCP23017 functionality, but everything else was fine
 * Rev 1 ★ [Design](https://github.com/jkominek/piano-conversion/issues/10), [Bringup](https://github.com/jkominek/piano-conversion/issues/14)
 * Rev 0 ✗
 
