@@ -246,6 +246,16 @@ The alternatives listed have NOT all been tested! Probably none of them have bee
 <td></td>
 <td>Footprint</td>
 </tr>
+<tr>
+<td>1</td>
+<td>D</td>
+<td>NPN BJT</td>
+<td></td>
+<td>SOT-23-3</td>
+<td>n/a</td>
+<td></td>
+<td>DC gain; low cost</td>
+</tr>
 </table>
 
 Definitely some parts missing off the LED power board. The design may shift.
