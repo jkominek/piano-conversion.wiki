@@ -247,8 +247,8 @@ The alternatives listed have NOT all been tested! Probably none of them have bee
 <td>Footprint</td>
 </tr>
 <tr>
-<td>1</td>
-<td>D</td>
+<td>4</td>
+<td>D P L</td>
 <td>NPN BJT</td>
 <td></td>
 <td>SOT-23-3</td>
