@@ -6,6 +6,8 @@ The alternatives listed have NOT all been tested! Probably none of them have bee
 
 "Boards" is a rough indicator of which boards you'll find the part used on. **A**DC, **M**ain, (**U**SB) Link, **L**ED Power, MI**D**I, **P**edal. A question mark indicates the part is optional on that part.
 
+(𝔍) next to a part number indicates that it is, or was, available in the JLCPCB SMT parts catalog. I don't distinguish between basic and extended parts. This does not, and cannot indicate actual availability for purchase at any particular time in the future.
+
 <table>
 <tr>
 <td>Count</td>
@@ -23,27 +25,27 @@ The alternatives listed have NOT all been tested! Probably none of them have bee
 <td>STM32H743</td>
 <td>TQFP-144</td>
 <td>3.3V</td>
-<td>STM32H753? 1MB or 2MB flash</td>
+<td>STM32H743/STM32H753 in 1 and 2MB flash. All 𝔍</td>
 <td></td>
 </td>
 <tr>
 <td>16</td>
 <td>A M U</td>
 <td>RS-485 transceiver</td>
-<td>ISL83490</td>
+<td>ISL83490 (𝔍)</td>
 <td>SOIC-8</td>
 <td>3.3V</td>
-<td>MAX14789E ADM4857ARZ MAX3077EESA</td>
+<td>MAX14789E (𝔍), ADM4857ARZ, MAX3077EESA (𝔍)</td>
 <td>Full duplex, >=3Mbps</td>
 </tr>
 <tr>
 <td>48</td>
 <td>A</td>
 <td>Quad op amp</td>
-<td>LM324LVIPWR</td>
+<td>LM324LVIPWR (𝔍)</td>
 <td>TSSOP-14</td>
 <td>3.3V</td>
-<td>MCP6L04T-E/ST RS8754XQ MCP6V84-E/ST</td>
+<td>MCP6L04T-E/ST (𝔍), RS8754XQ (𝔍), MCP6V84-E/ST</td>
 <td>Low noise, low bias current</td>
 </tr>
 <tr>
@@ -63,7 +65,7 @@ The alternatives listed have NOT all been tested! Probably none of them have bee
 <td></td>
 <td>SOT-23-5</td>
 <td>5V</td>
-<td>LP2985AIM5X-4.5/NOPB LP2985AIM5-4.5/NOPB RP130N451D-TR-FE</td>
+<td>LP2985AIM5X-4.5/NOPB, LP2985AIM5-4.5/NOPB (𝔍), RP130N451D-TR-FE</td>
 <td>Low noise</td>
 </tr>
 <tr>
@@ -90,10 +92,10 @@ The alternatives listed have NOT all been tested! Probably none of them have bee
 <td>1-9</td>
 <td>A? M</td>
 <td>USB ESD Protection</td>
-<td>USBLC6-2SC6</td>
+<td>USBLC6-2SC6 (𝔍)</td>
 <td>SOT-23-6</td>
 <td>n/a</td>
-<td>MAX3207EAUT (current board revs would need bodge wire!)</td>
+<td>MAX3207EAUT (𝔍) (current board revs would need bodge wire!)</td>
 <td>USB appropriate</td>
 </tr>
 <tr>
