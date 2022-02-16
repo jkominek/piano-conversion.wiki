@@ -125,8 +125,8 @@ The alternatives listed have NOT all been tested! Probably none of them have bee
 <td></td>
 <td>SOT-23-3</td>
 <td>n/a</td>
-<td>PMV15ENEAR DMG3414UN KI2312</td>
-<td>Low Rdson</td>
+<td>PMV15ENEAR, DMG3414UN, KI2312, 2N7002 (𝔍)</td>
+<td>On @ 3.3Vgs; cost</td>
 </tr>
 <tr>
 <td>8</td>
@@ -135,8 +135,8 @@ The alternatives listed have NOT all been tested! Probably none of them have bee
 <td>SI2365EDS-T1-GE3</td>
 <td>SOT-23-3</td>
 <td>n/a</td>
-<td>AP3415E</td>
-<td>Low Rdson</td>
+<td>AP3415E, AO3400-SOT23 (𝔍)</td>
+<td><50mOhm Rdson @ -4.5Vgs</td>
 </tr>
 <tr>
 <td>8</td>
