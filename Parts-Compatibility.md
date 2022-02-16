@@ -156,7 +156,7 @@ The alternatives listed have NOT all been tested! Probably none of them have bee
 <td>TO-220</td>
 <td>n/a</td>
 <td>too many to count</td>
-<td>Broad linear region; Pins are GDS</td>
+<td>Broad linear region, fully on @ <12V. Pins are GDS</td>
 </tr>
 <tr>
 <td>17</td>
