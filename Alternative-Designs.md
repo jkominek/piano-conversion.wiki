@@ -38,7 +38,7 @@ Teensies are relatively quite expensive. I don't remember my calculations from t
 
 We can get a ~20kHz sampling rate of the 22 channels on the STM32H7. What if you want a dramatically higher sampling rate, for whatever reason (and you're willing to lower your sampling resolution)?
 
-The RP2040 has an ADC with a sampling rate of 500kS/s, and a 4 channel mux. So we can get 2 channels of 250kS/s or 4 channels of 125kS/s. Take your pick, we'd need somewhere between 6 and 11 of them on a single board. The RP2040 has no flash or nonvolatile storage of its own, so we'd also need to provide external storage for every one of them to hold its own. We also need to provide some linkage from the RP2040 to whatever is going to synthesize our system's final MIDI output. That's somewhere between 48 and 88 RP2040s communicating to something. There aren't many somethings which can receive "fast" data streams from that many devices. We'll need an intermediate.
+The RP2040 has an ADC with a sampling rate of 500kS/s, and a 4 channel mux. So we can get 2 channels of 250kS/s or 4 channels of 125kS/s. Take your pick, we'd need somewhere between 6 and 11 of them on a single board. The RP2040 has no flash or nonvolatile storage of its own, so we'd also need to provide external storage for every one of them to hold its own. We also need to provide some linkage from the RP2040 to whatever is going to synthesize our system's final MIDI output. That's somewhere between 48 and 88 RP2040s communicating to something. There aren't many somethings which can receive "fast" data streams from that many devices. We'll need an intermediate. (We could also try to build some sort of network. Or a couple of separate networks. CAN and RS485 are options. RS485 would be easier. RS485 transceivers are somewhere between $0.75-$5.00/ea depending on model, features, availability, etc. You need one for each of those 48 to 88 RP2040s, plus another one on the main board end for every separate network you want to run, the more you run the less they interfere with each other.)
 
 So we're back to something kind of like my current design, with ~8 ADC boards talking to a main board. But the ADC boards have 6-11 RP2040s, something to take digital data streams from them, and package it up into one outgoing stream for the main board.
 
@@ -54,7 +54,7 @@ Finally we've got to deal with the RP2040 package itself. They're leadless 0.4mm
 
 Ok, we've established that DACs and comparators are a route, but DACs aren't common. But, we can actually make DACs, if we pipe a high frequency square wave through a low-pass filter, the output will be a voltage proportional to the duty cycle of the square wave. Where can we get high frequency square waves with varying duty cycle?
 
-FPGAs could easily implement the logic necessary. For every "DAC" you run an N bit counter; at every cycle compare the counter value to some set target. As long as the counter is below the target, emit 1, above the target, emit 0. The output resolution of your DAC is equal to the bits of the counter. The output frequency of the square wave (which we want as high as possible, to make the low pass filter easier to impement), is cycle frequency / 2^N. You'd need a ~66MHz clock to get emit a 1kHz square wave from a 16 bit counter. ~666MHz for a 10kHz square wave. I think we'd want at least a 100kHz square wave.
+FPGAs could easily implement the logic necessary. For every "DAC" you run an N bit counter; at every cycle compare the counter value to some set target. As long as the counter is below the target, emit 1, above the target, emit 0. The output resolution of your DAC is equal to the bits of the counter. The output frequency of the square wave (which we want as high as possible, to make the low pass filter easier to impement), is cycle frequency / 2^N. You'd need a ~66MHz clock to get emit a 1kHz square wave from a 16 bit counter. ~666MHz for a 10kHz square wave. I think we'd want at least a 100kHz square wave. (I wouldn't be surprised if some FPGAs offer PWM circuitry already builtin.)
 
 **NOTE**: There's probably a better architecture for such things. You could probably [combine multiple outputs](https://en.wikipedia.org/wiki/Resistor_ladder) to reduce the demands, but that starts demanding more pins on the FPGA. We already need 1 per DAC.
 
@@ -75,6 +75,20 @@ Developing "firmware" or whatever you want to call it for FPGAs is also a more s
 If you could design and spin ASICs, cramming a bunch of DACs and comparators onto a chip would be trivial. You could use standard DAC designs, without the fast clocks, and the DAC could be directly attached to the comparator internally, so you'd just bring one pin out per sensor. One or two chips could cover all the sensors in a piano easily.
 
 If you get the design right the first time the first chip will cost you >$10k, and the rest a few pennies each.
+
+# Alternative sensors or sensing structures
+
+See also [Alternative Piano Mechanics](https://github.com/jkominek/piano-conversion/wiki/Alternative-Piano-Mechanics).
+
+## Phototransistor; control current, measure voltage
+
+The TIA design currently in use controls the voltage across the phototransistor, and then measures the current through it, amplifies that, and sends it over to the ADC.
+
+(For reference, the CyberGene-style system controls neither voltage nor current, and then measures voltage.)
+
+Instead, we could control the current through the phototransistor, with a very weak constant current source (0.5mA? 0.2mA? less? dunno), and then measure either the voltage which develops across the phototransistor, or some control voltage from the feedback loop necessary to control the current.
+
+I've been looking at ways of doing this and don't immediately see a way to do it for cheaper than the TIA method. I'd expect we'd also introduce some additional nonlinearities into the measurement process, as we'd be sort of flipping around fig 6 of the CNY70 data sheet in strange ways. But if we could "undo" some of the 1/r^2 aspect of the reflectance sensing, and get something which is closer to being a linear function of distance, even if there are distortions, then it might ease interpretation of the readings from the ADC.
 
 # Things that probably won't work, at all
 
