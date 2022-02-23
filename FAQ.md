@@ -41,6 +41,16 @@ And to be clear, should representatives of any of those companies stumble across
 
 If you can talk them into it, more power to you. I will be happy to receive feedback from X's engineers on my design.
 
+## Can I build my own?
+
+Hypothetically, yes. That is what I expect anyone to do.
+
+Practically, at the moment you cannot, for love or money, source the necessary quantity of STM32H743 (or equivalent) parts to complete a system¹. If you expect to have a discount assembly house put it together on your behalf, you're going to be even more out of luck, as they'll need to get all of the parts in stock simultaneously.
+
+If your budget is not limited, I'd suggest you begin placing orders with Digikey, Mouser, etc now for the parts. Sometime between now and late-2023 they should all show up on your doorstep. That'll be plenty of time to learn to solder surface mount parts.
+
+[1]: "How are you finishing it, Jay?" I saw the writing on the wall for ST parts in early spring 2021 and bought myself enough to finish this out even if I don't recover microcontrollers off of old revs of boards. But I can also do that. So as long as I don't destroy any, I only need ~9. I believe I've got a solid pile of all of the other parts which are called for.
+
 ## What about the mechanical design? I don't think what you've done will fit into my piano furniture.
 
 The mechanical design is completely outside the scope of this project. There is too much variety. I can't tell you what the right way of cramming this into a 1963 Baldwin is. Or the right way of cramming it into any piano. Or the right way of building a custom cabinet for it. You're on your own, and I don't want feedback on the subject.
