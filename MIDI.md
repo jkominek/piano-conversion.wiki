@@ -39,6 +39,6 @@ That's the pointer to the root of all of the MIDI 2.0 specs. There's a lot more 
 
 # Project Internal Specification
 
-We've got a number of I2C boards to which the main board might want to send MIDI. The spec is: if at all possible, the device should receive a stream of MIDI as bytes written to register 0x00. If the device would like to send MIDI to the main board, the stream should be available for reads at register 0x00.
+We've got a number of I2C boards to which the main board might want to send MIDI. The spec is: if at all possible, the device should receive a stream of MIDI as bytes written to register 0x00. If the device would like to send MIDI to the main board, the stream should be available for reads at register 0x00. Boards should also listen to the I2C broadcast address, so that we can send MIDI to every device on the I2C line simultaneously.
 
 That should cover the MIDI board, the networking board(s), a synthesizer board, and potentially a lot of other stuff. MIDI has demonstrated itself to be a useful protocol, we might as well leverage it internally as well as externally.
