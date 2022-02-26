@@ -258,6 +258,26 @@ The alternatives listed have NOT all been tested! Probably none of them have bee
 <td></td>
 <td>DC gain; low cost</td>
 </tr>
+<tr>
+<td>8</td>
+<td>L</td>
+<td>Through-hole resistors</td>
+<td>many</td>
+<td>many</td>
+<td>n/a</td>
+<td></td>
+<td>Lowest thermal coefficient you can afford; absolute tolerance irrelevant</td>
+</tr>
+<tr>
+<td>176</td>
+<td>A</td>
+<td>TIA Feedback resistors</td>
+<td>many</td>
+<td>0805</td>
+<td>n/a</td>
+<td></td>
+<td>Low noise, low thermal coefficient, <=2% absolute tolerance</td>
+</tr>
 </table>
 
 Definitely some parts missing off the LED power board. The design may shift.
