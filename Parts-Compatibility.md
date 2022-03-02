@@ -281,3 +281,5 @@ The alternatives listed have NOT all been tested! Probably none of them have bee
 </table>
 
 Definitely some parts missing off the LED power board. The design may shift.
+
+Instead of RS-485, you can probably use LVDS. I haven't tested it, but there are pin-compatible LVDS transceivers like the SN75LVDS179D that you could drop in instead of the RS-485 transceiver. You'd want to do all of them (no mix and matching!) but it should work fine.
