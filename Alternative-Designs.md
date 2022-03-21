@@ -101,3 +101,13 @@ The problem is that physically realizable differentiators have limited bandwidth
 An ideal differentiator would be great, but this seems to be one of the many cases where we can't reach ideal.
 
 We'd probably still need to measure the position signal with an ADC. So we've doubled our ADC channel requirements. They might not all need to be measured very quickly, so that would "help". (Basically it adds enough extra complexity that I'm unwilling to take the time to bring that 95% above to 99.9%, because then I'd still have this hassle to deal with.)
+
+## Magnetism
+
+Any use of magnetism would require some modification of the hammers, to add a magnet. Depending on their strength, they'd likely interfere with/wildly complicate the regulation of the piano, as adjacent hammers would begin to repel one another.
+
+Ignoring that issue, the second problem is that containing magnetic fields is difficult. Again, perhaps the necessary magnets would be so weak as to make it a nonissue, but I'd plan on needing to add some mu metal shielding between every "lane" of hammer motion.
+
+All that addressed, you have a couple of options. Hall effect sensors would allow the conversion of field strength into an analog voltage, the same as the optical reflectance sensors. I believe but am not sure that responsiveness would be similar.
+
+The other possibility would be to lay out a linear stator on a PCB, near to the hammer's path of travel, and have the movement of the hammer induce current in the stator's elements. That current could then be measured. This would also induce drag on the hammer as it travelled, slowing it, and likely changing the feel of the action.
