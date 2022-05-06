@@ -65,7 +65,7 @@ The alternatives listed have NOT all been tested! Probably none of them have bee
 <td></td>
 <td>SOT-23-5</td>
 <td>5V</td>
-<td>LP2985AIM5X-4.5/NOPB, LP2985AIM5-4.5/NOPB (𝔍), RP130N451D-TR-FE, MAX8510EXK45+T(???)</td>
+<td>LP2985AIM5X-4.5/NOPB, LP2985AIM5-4.5/NOPB (𝔍), RP130N451D-TR-FE</td>
 <td>Low noise</td>
 </tr>
 <tr>
