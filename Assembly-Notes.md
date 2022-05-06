@@ -137,6 +137,7 @@ You need sources of +5V, +15V and +48V, all DC. Some slight adjustability in eac
 ### ADC Board
 
 * Start with the surface mount parts first so you're not melting the large parts with your soldering iron while working on the small ones. Also you can build confidence with the resistors and capacitors, and if you actually wreck the board while putting those on, you can just throw them away, and don't have to try and recover the parts.
+  * Once you've got all the caps, resistors and LEDs on that you want to add, install the power-related components. The external power header, and all of the regulators. Then you can apply +5VDC to that header, and check that all of the regulators are supplying the appropriate voltage. If they are, you've eliminated some possible problems when debugging later, and you know you won't immediately fry the more expensive parts that have to go on later.
 * The MCP120 is optional, and will probably be removed from future PCB designs.
 * All of the USB circuitry is optional. You can install a type A connector, or a header for use with a jack-to-header cable.
 * None of the UART, USB power, or external power pin headers are necessary.
