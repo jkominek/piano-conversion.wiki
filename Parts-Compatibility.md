@@ -45,7 +45,7 @@ The alternatives listed have NOT all been tested! Probably none of them have bee
 <td>LM324LVIPWR (𝔍)</td>
 <td>TSSOP-14</td>
 <td>3.3V</td>
-<td>MCP6L04T-E/ST (𝔍), RS8754XQ (𝔍), MCP6V84-E/ST</td>
+<td>MCP6L04T-E/ST (𝔍), RS8754XQ (𝔍), MCP6V84-E/ST, TLV4314QPWRQ1</td>
 <td>Low noise, low bias current</td>
 </tr>
 <tr>
