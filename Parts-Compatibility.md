@@ -283,3 +283,5 @@ The alternatives listed have NOT all been tested! Probably none of them have bee
 Definitely some parts missing off the LED power board. The design may shift.
 
 Instead of RS-485, you can probably use LVDS. I haven't tested it, but there are pin-compatible LVDS transceivers like the SN75LVDS179D that you could drop in instead of the RS-485 transceiver. You'd want to do all of them (no mix and matching!) but it should work fine.
+
+If you want to try and use a linear regulator for the digital +3.3VDC on the ADC board, the main characteristics of interest would be low quiescent current, and the lowest possible junction-to-ambient thermal resistance. The MCP1825S-3302E/AB claims a typical resistance of 29.4C/W, and was the lowest I found in a half-hearted search.
