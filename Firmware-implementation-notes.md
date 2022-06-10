@@ -38,8 +38,9 @@ Many messages from the ADC board should contain the clock, which would just be a
 <tr><td>sensor trip</td><td>ADC</td><td>0x08</td><td>Sent when an ADC board has detected reportable motion (key press, hammer strike, key release)</td></tr>
 <tr><td>configure sensor trip points / filtering</td><td>Main</td><td>0x09</td><td>Specifies how the ADC board should monitor a sensor; filter characteristics, rising/falling edge, what values to monitor around.</td></tr>
 <tr><td>raw sensor data</td><td>ADC</td><td>0x0A</td><td>A block of raw sensor data</td></tr>
-<tr><td>configure raw sensor mode</td><td>Main</td><td>0x0B</td><td>Configuration for raw sensor data; which channels, what frequency, pre/post filter, etc</td></tr>
+<tr><td>configure sensor stats collection</td><td>Main</td><td>0x0B</td><td>Configuration for collecting stats (min, max, etc) about channel data, for calibration purposes</td></tr>
 <tr><td>block of sensor stats</td><td>ADC</td><td>0x0C</td><td>Statistics for all sensors since the last message.</td></tr>
+<tr><td>configure sensor streaming</td><td>Main</td><td>0x0D</td><td>Tells ADC board to stream all raw sample data for the specified channels</td></tr>
 <tr><td>internal error</td><td>ADC</td><td>0x7F</td><td>Internally generated error. Probably followed by a reboot.</td></tr>
 </table>
 
