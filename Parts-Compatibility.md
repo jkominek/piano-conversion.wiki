@@ -249,6 +249,16 @@ The alternatives listed have NOT all been tested! Probably none of them have bee
 <td>Footprint</td>
 </tr>
 <tr>
+<td>8</td>
+<td>A</td>
+<td>Single 8P8C connector</td>
+<td>54601-908WPLF</td>
+<td>custom?</td>
+<td></td>
+<td></td>
+<td>Footprint</td>
+</tr>
+<tr>
 <td>4</td>
 <td>D P L</td>
 <td>NPN BJT</td>
