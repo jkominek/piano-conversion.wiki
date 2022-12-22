@@ -138,15 +138,14 @@ You need sources of +5V, +15V and +48V, all DC. Some slight adjustability in eac
 
 * Start with the surface mount parts first so you're not melting the large parts with your soldering iron while working on the small ones. Also you can build confidence with the resistors and capacitors, and if you actually wreck the board while putting those on, you can just throw them away, and don't have to try and recover the parts.
   * Once you've got all the caps, resistors and LEDs on that you want to add, install the power-related components. The external power header, and all of the regulators. Then you can apply +5VDC to that header, and check that all of the regulators are supplying the appropriate voltage. If they are, you've eliminated some possible problems when debugging later, and you know you won't immediately fry the more expensive parts that have to go on later.
-* The MCP120 is optional, and will probably be removed from future PCB designs.
-* All of the USB circuitry is optional. You can install a type A connector, or a header for use with a jack-to-header cable.
 * None of the UART, USB power, or external power pin headers are necessary.
 * None of the LEDs or their resistors are necessary, but the power one is nice.
-* IF your firmware doesn't draw much current, you can use a linear 3.3V regulator, and save a couple of dollars per board. If you don't know what you're going to run on the board, stick with the suggested VR05S3V3. Solder the surface mount electrolytic caps onto the board BEFORE the regulator.
-  * Based on my rough measurements during development, a linear regulator dropping 5V to 3.3V will be shedding about 0.25W of heat. A TO-220 will have a junction-to-ambient coefficient of 20C/W, so you're looking at a 5C rise in that regulator. Not actually a problem in that location.
+* See the [Parts list](https://github.com/jkominek/piano-conversion/wiki/Parts-Compatibility) for discussion of the 3.3V regulator for the digital supply.
+  * Solder the surface mount electrolytic caps onto the board BEFORE the regulator. Any regulator in place first will make it trickier to solder those caps into place.
+* All of the USB circuitry is optional. You can install a type A connector, or a header for use with a jack-to-header cable.
 * If you don't want to do any debugging, you can leave the JTAG header off. You'll need to interact with the builtin bootloader either via the USB header (fastest) or the RS485 link and a link adapter. Definitely see the bootloader-related STM32H7 notes in the Wiki.
+  * JTAG will be easiest; if you don't go with that make sure your other plan is _fully_ formed.
 * I suggest a shrouded connector for the cables running to the sensor boards.
-* RJ45 jack part number is 54601-908WPLF. On DigiKey as 609-5081-ND.
 * You'll need a lot of heat to solder the big tab on the analog rail voltage regulator. Don't be surprised.
   * I'm going to try and remove those big tabbed regulators from the design, so maybe it won't be a problem by the time you read this.
 
