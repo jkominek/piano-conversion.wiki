@@ -290,8 +290,19 @@ The alternatives listed have NOT all been tested! Probably none of them have bee
 </tr>
 </table>
 
+# Notes
+
+## General
+If you're having trouble getting the RS-485 transceivers, you could probably use LVDS tranceivers. Note LVDS and RS485 aren't compatible, so you'd have to decide to use them for the entire project, no mixing and matching! I haven't tested it (and have no plans to do so), but there are pin-compatible LVDS transceivers like the SN75LVDS179D that you could drop in instead of the RS-485 transceiver.
+
+## LED power board
 Definitely some parts missing off the LED power board. The design may shift.
 
-Instead of RS-485, you can probably use LVDS. I haven't tested it, but there are pin-compatible LVDS transceivers like the SN75LVDS179D that you could drop in instead of the RS-485 transceiver. You'd want to do all of them (no mix and matching!) but it should work fine.
+## ADC Board
+The ADC board has only been tested with switching regulators, like the listed VRVxxx part. A linear regulator should also work.
+
+A linear regulator would produce less electrical noise, and more heat. If you were to write special firmware for the ADC board which drew much more current than the stock firmware, the heat may become an issue.
 
 If you want to try and use a linear regulator for the digital +3.3VDC on the ADC board, the main characteristics of interest would be low quiescent current, and the lowest possible junction-to-ambient thermal resistance. The MCP1825S-3302E/AB claims a typical resistance of 29.4C/W, and was the lowest I found in a half-hearted search.
+
+A final determination of what sorts of regulator you should use, and what sorts of regulators you could use here, will have to wait for "final completion" of the ADC board.
