@@ -1,3 +1,22 @@
+## Why is this project even interesting? A bunch of other people have finished their Cybrid-knockoffs already, I'll just use theirs.
+
+I would encourage you to use whatever gives you the most joy.
+
+I think my project remains valuable because of the goals:
+
+1. To make something with can be manufactured easily, either by hobbyists or professional electronics assembly houses.
+  * That means that I use almost entirely surface mount parts that are easy to solder. SOIC, *SSOP, *QFP. I avoid through hole parts, as well as the trickier surface mount parts like DFN, QFN, BGA, etc.
+2. To make something reliable.
+  * Not only should the parts have a long life, the calibration should hold without meaningful drift for _at_ _least_ a year. Preferably many years.
+3. To make something repairable.
+  * I don't want a single half-meter long circuit board that costs $200 when I can do it with a bunch of separate boards and cables that added up cost $205. Yes, you could repair a damaged part on a board, but it's even easier to unplug a board, and plug in a new one (perhaps redoing the calibration). If you'd like, you can then repair the afflicted board while still enjoying your piano.
+4. To make something which can be calibrated without any particular expertise on the part of the installer.
+  * I will not be done until there is a piece of calibration software which can walk you through the process, and the process mostly involves pressing all of the piano keys a bunch while the software takes measurements.
+5. To make it standalone.
+  * As mention elsewhere, I'm envisioning this as an alternative to the Kawai VPC1, or even something like their stage pianos. I don't expect to ever include speakers or audio amplifiers as a part of this project, but I would like to make it easier to integrate a variety of off-the-shelf MIDI synthesizers, wavetable cards, etc.
+
+In short, I'm trying to make something which is one step away from a finished product. That'll take a bit more effort than just making something for me.
+
 ## Why do you insist on using ADCs? CyberGene just put comparators on everything and timed them.
 
 Every comparator requires a reference voltage to compare against. His design had 2 comparators per key, and he produced the reference voltages with small trimpots.
@@ -45,14 +64,10 @@ If you can talk them into it, more power to you. I will be happy to receive feed
 
 Hypothetically, yes. That is what I expect anyone to do.
 
-Practically, at the moment you cannot, for love or money, source the necessary quantity of STM32H743 (or equivalent) parts to complete a system¹. If you expect to have a discount assembly house put it together on your behalf, you're going to be even more out of luck, as they'll need to get all of the parts in stock simultaneously.
-
-If your budget is not limited, I'd suggest you begin placing orders with Digikey, Mouser, etc now for the parts. Sometime between now and late-2023 they should all show up on your doorstep. That'll be plenty of time to learn to solder surface mount parts.
-
-[1]: "How are you finishing it, Jay?" I saw the writing on the wall for ST parts in early spring 2021 and bought myself enough to finish this out even if I don't recover microcontrollers off of old revs of boards. But I can also do that. So as long as I don't destroy any, I only need ~9. I believe I've got a solid pile of all of the other parts which are called for.
+At the moment, while there is sufficient hardware here to complete a system, there are two major issues. The first is that there is not completed software for the hardware. The second is that I don't think you can write suitable software for this hardware. Either the ADCs on the STM32H7s are too poor for the task, or my PCB/circuit design is insufficient for getting good results from the ADCs. Since I've previously worked with STM32s on ST-designed boards and _also_ had ADC quality issues, I've come to the conclusion that STM32s have poor ADCs. I am changing the design to use not use STM32 ADCs, and hopefully reduce the costs.
 
 ## What about the mechanical design? I don't think what you've done will fit into my piano furniture.
 
 The mechanical design is completely outside the scope of this project. There is too much variety. I can't tell you what the right way of cramming this into a 1963 Baldwin is. Or the right way of cramming it into any piano. Or the right way of building a custom cabinet for it. You're on your own, and I don't want feedback on the subject.
 
-I'm using a bunch of t-slot aluminum extrusions because I don't know what the correct final design will be, they're very rigid, and Misumi will cut them very very precisely for me. Perhaps when I know exactly what needs to go into the final design, I'll make some changes.
+I'm using a bunch of t-slot aluminum extrusions because I don't know what the correct final design will be, they're very rigid, and Misumi will cut them very very precisely for me. Perhaps when I know exactly what needs to go into the final design, I'll make some changes. I'll try to at least write up some suggestions someday.
